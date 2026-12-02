@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KSEF 2027 탐구 따라하기 · 중학생편</title>
+<meta name="description" content="중학생이 집에서 10일 안에 관찰·측정할 수 있는 KSEF 탐구 주제 20개와, 따라 하면 대회 출품 보고서가 완성되는 인터랙티브 사이트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Gothic:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b2d;--ink2:#3a4a63;--mute:#6b7a90;--line:#e2e8f0;--bg:#f6f8fb;--card:#fff;--navy:#13294b;--teal:#0e9f8e;--teal2:#d6f3ef;--amber:#f2a516;--amber2:#fff3d6;--red:#e0485a;--red2:#fde6e9;--blue:#2f6fde;--blue2:#e3edfd;--violet:#7a4fd6;--violet2:#efe7fd;--r:16px;--sh:0 4px 20px rgba(15,27,45,.07);--accent:#7fe6d8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+a{color:var(--blue)}
+nav.top{position:sticky;top:0;z-index:50;background:var(--navy);display:flex;align-items:center;gap:12px;padding:10px 18px;overflow-x:auto}
+nav.top .logo{color:#fff;font-weight:900;text-decoration:none;white-space:nowrap}
+nav.top .logo em{font-style:normal;color:var(--accent)}
+nav.top .links{display:flex;gap:4px;margin-left:auto}
+nav.top .links a{color:#c9d6ea;text-decoration:none;font-size:14px;padding:7px 11px;border-radius:999px;white-space:nowrap}
+nav.top .links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.hero{background:linear-gradient(135deg,#13294b 0%,#1d3d6e 60%,#245a8a 100%);color:#fff;padding:46px 20px 38px}
+.wrap{max-width:1120px;margin:0 auto}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(26px,4.6vw,42px);font-weight:900;margin:14px 0 8px;line-height:1.3}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:#c9d6ea;max-width:760px;font-size:16.5px;margin:0}
+.dday{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.dday .box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px}
+.dday .box b{display:block;font-size:12.5px;color:#9fb3cf;font-weight:500}
+.dday .box .n{font-size:26px;font-weight:900;font-family:'JetBrains Mono',monospace}
+.dday .box small{color:#c9d6ea;font-size:12.5px}
+.curbar{margin-top:16px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;display:none;align-items:center;gap:14px;flex-wrap:wrap}
+.curbar.on{display:flex}
+section{padding:44px 20px}
+.sec-h{margin-bottom:18px}
+.sec-h .num{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:13.5px}
+.sec-h h2{font-size:clamp(22px,3.2vw,29px);font-weight:900;margin:2px 0 4px}
+.sec-h p{color:var(--mute);margin:0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px;border:1px solid var(--line)}
+.note{border-left:4px solid var(--amber);background:var(--amber2);padding:11px 15px;border-radius:10px;font-size:14.5px;margin:12px 0}
+.note.blue{border-color:var(--blue);background:var(--blue2)}
+.note.teal{border-color:var(--teal);background:var(--teal2)}
+.note.red{border-color:var(--red);background:var(--red2)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:none;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:9px 15px;border-radius:10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.15)}
+.btn.teal{background:var(--teal)}.btn.amber{background:var(--amber);color:#3b2a00}.btn.red{background:var(--red)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid #cdd6e3}
+.btn.sm{padding:6px 11px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=number],input[type=date],textarea,select{font:inherit;width:100%;padding:9px 11px;border:1px solid #cdd6e3;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--teal);border-color:transparent}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12px 0 4px}
+label.f small{font-weight:400;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.mono{font-family:'JetBrains Mono',monospace}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--teal2);color:#06685c}
+/* timeline */
+.tl{display:grid;gap:10px}
+.tl .ev{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tl .ev.now{border:2px solid var(--amber);background:#fffaf0}
+.tl .ev.past{opacity:.55}
+.tl .ev .d{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);font-weight:500}
+.tl .ev .t{font-weight:700}
+.tl .ev ul{margin:4px 0 0;padding-left:18px;color:var(--ink2);font-size:14.5px}
+@media(max-width:600px){.tl .ev{grid-template-columns:1fr;gap:2px}}
+/* topics */
+.filters{display:grid;grid-template-columns:1.2fr 1fr 2fr auto;gap:10px;align-items:end;margin-bottom:16px}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.tc.active{border:2px solid var(--teal)}
+.tc-h{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.code{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:2px 8px;border-radius:6px;color:#fff}
+.tc-h .cn{color:var(--ink2);font-weight:700}
+.tc-h .num{margin-left:auto;font-family:'JetBrains Mono',monospace;color:var(--mute)}
+.tc h3{font-size:16.5px;margin:9px 0 6px;line-height:1.45}
+.tc .q{font-size:14px;color:var(--ink2);margin:0 0 10px;flex:1}
+.tc .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mute)}
+.tc .meta .st{color:var(--amber);letter-spacing:1px}
+.tc-f{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.mini{height:6px;background:#edf1f6;border-radius:9px;margin-top:10px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--teal)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:30px 14px;overflow-y:auto}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:18px;max-width:820px;width:100%;padding:24px;position:relative}
+.modal .x{position:absolute;top:12px;right:14px;border:none;background:#eef2f7;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.dl{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:14.5px;margin:10px 0}
+.dl dt{font-weight:700;color:var(--ink2)}.dl dd{margin:0}
+@media(max-width:600px){.dl{grid-template-columns:1fr}.dl dt{margin-top:6px}}
+/* work */
+#work{display:none}
+#work.on{display:block}
+.whead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.whead h2{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;flex:1;min-width:260px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px;font:inherit;font-size:13px;cursor:pointer;text-align:center;color:var(--ink2);position:relative}
+.steps button b{display:block;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.steps button.on b{color:var(--accent)}
+.steps button.done:after{content:"✓";position:absolute;top:4px;right:8px;color:var(--teal);font-weight:900}
+.steps button.on.done:after{color:var(--accent)}
+.bar{height:10px;background:#e7ecf3;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));transition:width .4s}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px;cursor:pointer}
+.chk input{margin-top:5px;width:17px;height:17px;accent-color:var(--teal)}
+.chk.done span{text-decoration:line-through;color:var(--mute)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5fa;font-weight:700;color:var(--ink2);font-size:13px;white-space:nowrap}
+table.data td input{min-width:64px;padding:6px 7px;font-size:14px;text-align:right}
+table.data td input.k{text-align:left;min-width:90px}
+table.data td textarea{min-height:38px;min-width:170px;font-size:13px;padding:6px 8px}
+table.data th.g{text-align:center}
+table.st td,table.st th{text-align:center}
+table.st td:first-child,table.st th:first-child{text-align:left}
+.thumb{width:64px;height:48px;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px;border:1px solid var(--line)}
+.fileb{font-size:12px;color:var(--blue);cursor:pointer;white-space:nowrap}
+.fileb input{display:none}
+.res{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;text-decoration:none;color:var(--ink)}
+.res:hover{border-color:var(--teal)}
+.res .e{font-size:22px}.res small{display:block;color:var(--mute);font-size:12.5px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:12px 0;text-align:center}
+.auto{background:#f4faf9;border:1px solid #cdebe6;border-radius:12px;padding:12px 16px;margin:12px 0}
+.auto li{margin:4px 0}
+.cnt{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute);text-align:right}
+.cnt.over{color:var(--red);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+#toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;z-index:200;transition:transform .3s;font-size:14.5px;max-width:90vw}
+#toast.on{visibility:visible;transform:translateX(-50%) translateY(0)}
+footer{padding:30px 20px 50px;color:var(--mute);font-size:13.5px;text-align:center}
+/* report */
+.docwrap{background:#e9edf2;border-radius:14px;padding:18px;overflow-x:auto}
+#doc{background:#fff;width:210mm;max-width:100%;margin:0 auto;padding:20mm 18mm;box-shadow:0 4px 18px rgba(0,0,0,.12);font-family:'Nanum Myeongjo','Batang',serif;font-size:10.5pt;line-height:1.7;color:#000}
+#doc h1{font-size:14pt;font-weight:700;text-align:center;margin:0 0 6pt;line-height:1.4}
+#doc .au{font-family:'Nanum Gothic','Dotum',sans-serif;font-size:10pt;text-align:center;margin:0}
+#doc .en-t{font-size:12pt;font-weight:700;text-align:center;margin:12pt 0 3pt}
+#doc .abs{font-size:9pt;text-align:justify;border-top:1px solid #000;border-bottom:1px solid #000;padding:6pt 0;margin:12pt 0}
+#doc .abs b{font-family:'Nanum Gothic','Dotum',sans-serif}
+#doc h2{font-family:'Nanum Gothic','Dotum',sans-serif;font-size:12pt;margin:16pt 0 6pt}
+#doc h3{font-family:'Nanum Gothic','Dotum',sans-serif;font-size:10.5pt;margin:10pt 0 4pt}
+#doc p{margin:0 0 6pt;text-align:justify}
+#doc table{font-size:9pt;border-collapse:collapse;width:100%;margin:6pt 0}
+#doc th,#doc td{border:1px solid #444;padding:3pt 5pt;text-align:center;background:none;color:#000;white-space:normal}
+#doc .cap{font-family:'Nanum Gothic','Dotum',sans-serif;font-size:9pt;text-align:center;margin:3pt 0 10pt}
+#doc .fig{text-align:center;margin:8pt 0 0}
+#doc .fig svg{max-width:150mm}
+#doc .ph{display:inline-block;width:46%;margin:1%;vertical-align:top;text-align:center}
+#doc .ph img{width:100%;border:1px solid #999}
+#doc ol,#doc ul{margin:0 0 6pt;padding-left:18pt}
+#doc .refs li{margin-bottom:3pt}
+#doc .todo{background:#fff3c4;color:#7a5a00;font-family:'Nanum Gothic',sans-serif;font-size:9pt;padding:0 3pt}
+@media print{
+ @page{size:A4;margin:16mm 15mm}
+ body{background:#fff}
+ body *{visibility:hidden}
+ #doc,#doc *{visibility:visible}
+ #doc{position:absolute;left:0;top:0;width:100%;padding:0;box-shadow:none}
+ #doc .todo{background:none}
+ .docwrap{padding:0;background:none}
+}
+</style>
+</head>
+<body>
+<nav class="top">
+ <a class="logo" href="#top">KSEF 탐구 따라하기 · <em>중학생편</em></a>
+ <div class="links">
+  <a href="#plan">일정</a><a href="#topics">주제 20</a><a href="#work" id="navWork">내 연구</a>
+  <a href="https://yalli2.github.io/ksef/" target="_blank" rel="noopener">KSEF 가이드 ↗</a>
+  <a href="https://yalli2.github.io/ksef_high/" target="_blank" rel="noopener">고등학생편 ↗</a>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <span class="tag">KSEF 2027 National · 중학생 맞춤</span>
+  <h1>주제를 고르고 따라만 하면<br><em>대회 출품 보고서</em>가 완성돼요</h1>
+  <p class="lead">집에서 10일 안에 직접 관찰·측정할 수 있는 주제 20개를 준비했어요. 공개 보도된 KSEF·ISEF 수상작과 주제가 겹치지 않도록 골랐어요. 계획 → 선행연구 → 관찰 기록 → 자동 분석·그래프 → 결론 → KSEF 논문 양식 보고서 → 발표 준비까지 한 페이지에서 이어져요. 입력한 내용은 이 기기의 브라우저에만 저장돼요.</p>
+  <div class="dday" id="dday"></div>
+  <div class="curbar" id="curbar"></div>
+ </div>
+</header>
+
+<main>
+<section id="plan"><div class="wrap">
+ <div class="sec-h"><div class="num">01 · SCHEDULE</div><h2>접수 마감까지 3주 계획</h2><p>KSEF 2027 National 접수는 <b>12월 22일(화)</b> 마감이에요. 연구논문(PDF)과 발표자료(PDF)를 접수 때 함께 내야 하므로 관찰은 12월 15일 전후에 끝내야 해요.</p></div>
+ <div class="tl" id="tl"></div>
+ <div class="note">※ 일정·등록비(작품당 330,000원)·제출 서류는 <a href="https://yalli2.github.io/ksef/" target="_blank" rel="noopener">KSEF 준비 사이트</a>에 정리된 2027 요강 기준이에요. 공식 공지(ksef.or.kr)에서 최종 확인하세요. 공식 논문양식(hwp/docx)은 공지 첨부 zip에 있어요. 이 사이트의 보고서는 그 양식의 순서·글꼴 크기를 따르니, 완성본을 공식 양식에 옮겨 붙이면 돼요.</div>
+</div></section>
+
+<section id="topics" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <div class="sec-h"><div class="num">02 · TOPICS</div><h2>중학생 맞춤 탐구 주제 20개</h2><p>중2 눈높이: 교과서 개념(열·소리·식물·산과 염기·확률)으로 설명할 수 있고, 집에 있는 재료와 무료 스마트폰 앱으로 측정해요. 평균·변화율·그래프·t-검정이 자동으로 계산돼요.</p></div>
+ <div class="filters">
+  <div><label class="f">분과</label><select id="fCat"><option value="">전체 분과</option></select></div>
+  <div><label class="f">난이도</label><select id="fDiff"><option value="">전체</option><option value="1">★ 쉬움</option><option value="2">★★ 보통</option><option value="3">★★★ 도전</option></select></div>
+  <div><label class="f">검색</label><input type="text" id="fQ" placeholder="예) 온도, 식물, 소리, 통계"></div>
+  <div class="cnt" style="padding-bottom:10px"><b id="tCount">20</b>개</div>
+ </div>
+ <div class="tgrid" id="tGrid"></div>
+ <div class="note blue" style="margin-top:18px">💡 <b>주제를 그대로 쓰지 말고 "나만의 변형" 하나를 꼭 더하세요.</b> 예) 조건 하나 추가, 측정 지표 하나 추가, 우리 동네·우리 학교 상황에 적용. 심사 기준의 "독립 수행 여부"와 "주제 선정" 점수가 여기서 갈려요. 계획 단계에 적는 칸이 있어요.</div>
+</div></section>
+
+<section id="work"><div class="wrap" id="workIn"></div></section>
+</main>
+
+<footer>KSEF 탐구 따라하기 · 중학생편 — 다인에듀 후안샘 제작 · 입력 데이터는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않아요. 기기를 바꿀 땐 "백업" 파일을 이용하세요.</footer>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script>
+const SITE={"key": "ksef_middle_v1", "grade": "중학교 2학년", "level": "ms"};
+// 중학생(중2)용 주제 20개 — 집에서 10일 안에 관찰·기록 가능
+const TOPICS = [
+{id:'M01',code:'N1',title:'물 높이와 액체 종류에 따른 유리컵 소리 높이(주파수) 변화',
+ en:{title:'Change in the Pitch of a Struck Glass by Liquid Height and Liquid Type',iv:'liquid height and type',dv:'sound frequency'},
+ q:'유리컵에 담은 액체의 높이와 종류(물·소금물·식용유·우유)가 숟가락으로 두드린 소리의 높이를 어떻게 바꿀까?',
+ why:'식탁에서 컵을 두드리면 물이 많을수록 소리가 낮아지는 것을 들었다. 소리 높이를 숫자(주파수)로 재면, 액체의 무게나 종류가 진동에 어떤 영향을 주는지 알 수 있을 것이라고 생각했다.',
+ theory:'소리의 높이는 1초에 진동하는 횟수인 진동수(Hz)로 나타낸다. 두드린 유리컵은 컵 벽이 진동하며, 벽에 닿아 함께 움직이는 액체의 질량이 커질수록 진동이 느려져 진동수가 낮아진다. 같은 높이라도 밀도가 큰 액체는 더 많은 질량이 벽과 함께 움직이므로 진동수가 더 낮아질 수 있다. 스마트폰 앱 phyphox의 "오디오 스펙트럼" 기능으로 가장 큰 봉우리(기본 진동수)를 읽을 수 있다.',
+ hyp:'액체 높이가 높을수록 주파수는 낮아지고, 같은 높이에서는 밀도가 큰 소금물이 가장 낮은 주파수를 낼 것이다.',
+ iv:'액체 높이(0·2·4·6·8 cm)와 액체 종류',dv:'두드린 소리의 기본 주파수',unit:'Hz',
+ cv:['같은 유리컵','같은 숟가락으로 같은 위치(컵 위 가장자리) 두드리기','스마트폰과 컵 사이 거리 20cm','조용한 방'],
+ groups:['물','소금물(포화)','식용유','우유'],trials:3,
+ pts:{label:'액체 높이',unit:'cm',xs:[0,2,4,6,8]},ana:'trend',
+ days:'2~3일',diff:1,cost:'약 0원(집에 있는 재료)',
+ mats:['얇은 유리컵 1개(와인잔·물컵)','금속 숟가락','자','물·소금·식용유·우유','스마트폰 앱 phyphox(무료)'],
+ steps:['컵 바깥에 0·2·4·6·8 cm 눈금을 네임펜으로 표시한다.','빈 컵(0cm)을 숟가락으로 가볍게 3번 두드리고 phyphox "오디오 스펙트럼"에서 가장 높은 봉우리 주파수를 적는다.','물을 2cm까지 붓고 같은 방법으로 3번 측정한다. 8cm까지 반복한다.','컵을 씻어 말린 뒤 소금물·식용유·우유로 같은 과정을 반복한다.','측정값 표에 기록하고, 이상하게 튀는 값은 다시 잰다.'],
+ safety:'유리컵을 너무 세게 두드리지 않기. 깨진 유리는 맨손으로 만지지 않기.',
+ distinct:'공개된 KSEF 수상작 중 소리·진동 주제는 "수면 진동 기름막 분리(ISEF)"가 있으나, 이 연구는 액체 높이·밀도와 음높이의 관계를 다루므로 목적과 변인이 다르다.',
+ kw:['유리컵 물 높이 진동수','wine glass pitch liquid density','액체 밀도 고유진동수'],
+ deeper:'액체 밀도(g/mL)를 직접 재서 "같은 높이에서 밀도와 주파수"의 그래프를 추가하면 더 과학적인 결론을 낼 수 있다.'},
+
+{id:'M02',code:'A3',title:'재활용 포장재로 만든 보온 커버의 단열 효과 비교',
+ en:{title:'Comparing the Insulation of Bottle Covers Made from Recycled Packaging Materials',iv:'covering material',dv:'water temperature'},
+ q:'택배에서 나온 에어캡(작은 기포·큰 기포), 종이 완충재, 신문지 중 어떤 것으로 감싼 병이 따뜻한 물을 가장 오래 보온할까?',
+ why:'겨울이 되자 집에 택배 포장재가 많이 쌓였다. 버려지는 포장재를 보온 커버로 다시 쓸 수 있다면 쓰레기도 줄이고 난방비도 아낄 수 있을 것이라고 생각했다.',
+ theory:'열은 온도가 높은 곳에서 낮은 곳으로 전도·대류·복사로 이동한다. 공기는 열을 잘 전달하지 않는 물질이어서, 공기를 작은 칸에 가두는 재료(에어캡, 구겨진 종이)는 대류를 막아 좋은 단열재가 된다. 같은 시간 동안 온도가 적게 떨어질수록 단열 효과가 좋다.',
+ hyp:'작은 기포 에어캡으로 감싼 병의 온도가 가장 천천히 떨어질 것이다.',
+ iv:'병을 감싼 재료',dv:'병 속 물의 온도',unit:'°C',
+ cv:['같은 크기 페트병(500mL)','처음 물 온도 약 60°C','감싸는 두께 약 1cm','같은 방, 같은 바닥 위'],
+ groups:['감싸지 않음(기준)','에어캡 작은 기포','에어캡 큰 기포','종이 완충재','신문지 3겹'],trials:3,
+ pts:{label:'경과 시간',unit:'분',xs:[0,15,30,45,60,75,90]},ana:'trend',
+ days:'3일(하루 1회씩 반복)',diff:1,cost:'요리용 온도계 약 1만원',
+ mats:['같은 페트병 5개','택배 포장재들(에어캡 2종, 종이 완충재, 신문지)','테이프','요리용 탐침 온도계(가능하면 5개, 없으면 1개로 돌아가며)','전기포트, 계량컵','타이머'],
+ steps:['포장재로 페트병을 1cm 두께로 감싸고 뚜껑 부분은 같은 방법으로 덮는다.','뜨거운 물과 찬물을 섞어 약 60°C 물을 만들어 각 병에 400mL씩 붓는다.','바로 온도를 재고(0분) 15분마다 90분까지 잰다.','다른 날에 같은 실험을 2번 더 해서 3회 반복한다.','방 온도도 함께 적는다(보조 측정).'],
+ safety:'뜨거운 물을 부을 때 보호자와 함께하기. 페트병은 60°C 이하 물만 사용.',
+ distinct:'공개된 수상작 중 단열·포장재 재활용 주제는 확인되지 않았다. 2023 금상(PVA 코팅 포장재)은 식품 포장재의 차단성 연구로, 재사용 보온 커버와는 목적이 다르다.',
+ kw:['에어캡 단열 효과','재활용 완충재 단열','bubble wrap insulation experiment'],
+ deeper:'90분 동안 떨어진 온도를 재료 무게로 나누면 "가벼우면서 단열이 잘 되는 재료"를 찾을 수 있다.',
+ aux:{name:'방 온도',unit:'°C'}},
+
+{id:'M03',code:'N2',title:'물 주는 횟수에 따른 콩나물의 길이와 굵기 변화',
+ en:{title:'Effect of Watering Frequency on the Length of Soybean Sprouts',iv:'watering frequency',dv:'sprout length'},
+ q:'하루에 물을 2번, 4번, 6번 줄 때 콩나물은 얼마나 다르게 자랄까?',
+ why:'할머니께서 콩나물은 물을 자주 줘야 잘 큰다고 하셨다. 정말 그런지, 몇 번이 가장 좋은지 숫자로 확인해 보고 싶었다.',
+ theory:'콩나물은 콩이 빛이 없는 곳에서 싹을 틔운 것이다. 물을 주면 콩이 수분을 흡수하고, 흘러내리는 물이 열과 이산화탄소를 가져가며 뿌리가 썩는 것을 막는다. 물이 부족하면 자라지 못하고, 고여 있으면 산소가 부족해 썩을 수 있다.',
+ hyp:'물을 자주 줄수록(하루 6회) 콩나물이 가장 길게 자랄 것이다.',
+ iv:'하루 물 주는 횟수',dv:'콩나물 길이(무작위 5개 평균)',unit:'cm',
+ cv:['같은 콩 종류와 양(각 50g)','같은 용기(구멍 뚫은 컵)','어두운 곳, 같은 방','한 번에 주는 물의 양 200mL'],
+ groups:['하루 2회','하루 4회','하루 6회'],trials:5,
+ pts:{label:'기른 날',unit:'일',xs:[1,2,3,4,5,6,7]},ana:'trend',
+ days:'7일',diff:1,cost:'약 5천원',
+ mats:['콩나물 콩 150g','구멍 뚫은 플라스틱 컵 3개 + 받침','검은 천이나 상자','자','물뿌리개/계량컵'],
+ steps:['콩을 하룻밤(8시간) 물에 불린다.','컵 3개에 50g씩 나누어 담고 검은 천으로 덮는다.','정해진 횟수대로 물을 준다(예: 2회 = 아침·저녁).','매일 저녁 같은 시간에 아무거나 5개를 골라 길이를 잰다(측정 후 다시 넣기).','매일 사진을 찍고 냄새·색 변화를 관찰 일지에 쓴다.'],
+ safety:'썩은 냄새가 나면 해당 컵은 기록 후 정리하기.',
+ distinct:'공개된 생물 분야 수상작(2019 "빛의 파장과 곰팡이 생장")은 빛 조건을 바꾼 연구이며, 이 연구는 물 공급 빈도를 바꾸므로 독립변인이 다르다.',
+ kw:['콩나물 재배 급수 횟수','관수 빈도 콩나물 생장','soybean sprout watering interval'],
+ deeper:'7일째 무게(g)도 재서 "길이는 길지만 가벼운지(웃자람)" 함께 비교해 보자.'},
+
+{id:'M04',code:'N2',title:'자르는 높이에 따른 대파 물꽂이 재성장 속도',
+ en:{title:'Regrowth Rate of Green Onions by Cutting Height in Water Culture',iv:'cutting height',dv:'regrowth length'},
+ q:'대파를 뿌리에서 3cm, 5cm, 8cm 남기고 자르면 어느 쪽이 가장 빨리 다시 자랄까?',
+ why:'엄마가 대파 뿌리를 물에 꽂아 다시 키우는 것을 보았다. 얼마나 남기고 자르는 것이 가장 효율적인지 알면 식재료를 더 아낄 수 있다.',
+ theory:'대파는 줄기 밑부분(생장점)에서 새 잎이 계속 자라 나온다. 남겨 둔 줄기에는 양분이 저장되어 있어, 많이 남길수록 새 잎을 만드는 데 쓸 양분이 많을 수 있다. 하지만 물에 잠긴 부분이 길면 썩을 위험도 커진다.',
+ hyp:'8cm 남긴 대파가 저장 양분이 많아 가장 빨리 자랄 것이다.',
+ iv:'뿌리에서 자른 높이',dv:'잘린 곳 위로 새로 자란 길이',unit:'cm',
+ cv:['같은 날 산 같은 대파','물 높이 2cm','창가 같은 위치','이틀마다 물 갈기'],
+ groups:['3cm 남김','5cm 남김','8cm 남김'],trials:3,
+ pts:{label:'기른 날',unit:'일',xs:[0,2,4,6,8,10]},ana:'trend',
+ days:'10일',diff:1,cost:'대파 1단 약 3천원',
+ mats:['뿌리 달린 대파 9뿌리','투명 컵 9개','자, 네임펜','칼(보호자와 함께)'],
+ steps:['대파 9뿌리를 3개씩 3cm·5cm·8cm로 자른다.','잘린 높이에 펜으로 선을 긋고 컵에 물 2cm를 붓는다.','이틀마다 같은 시간에 선 위로 자란 가장 긴 잎의 길이를 잰다.','물은 이틀마다 갈고, 뿌리 색과 냄새를 관찰 일지에 쓴다.'],
+ safety:'칼은 보호자와 함께 사용하기.',
+ distinct:'공개된 KSEF 수상작 중 채소 재성장 주제는 확인되지 않았다.',
+ kw:['대파 수경 재생','파 재배 절단 높이','green onion regrowth cutting height'],
+ deeper:'잎의 개수와 무게 증가량도 함께 재면 "길이만 길어진 것인지" 알 수 있다.'},
+
+{id:'M05',code:'N2',title:'씨앗을 불리는 시간에 따른 녹두의 발아 속도',
+ en:{title:'Effect of Pre-soaking Time on the Germination Speed of Mung Beans',iv:'soaking time',dv:'germination rate'},
+ q:'녹두를 0·6·12·24시간 불리면 싹이 트는 속도는 어떻게 달라질까?',
+ why:'요리할 때 콩을 오래 불리는 것을 보고, 씨앗도 오래 불리면 더 빨리 싹이 날지 궁금해졌다.',
+ theory:'씨앗은 물을 흡수하면 껍질이 부드러워지고 효소가 활동하면서 발아가 시작된다. 적당한 불림은 발아를 빠르게 하지만, 너무 오래 물에 잠기면 산소가 부족해 오히려 발아가 늦어지거나 썩을 수 있다.',
+ hyp:'12시간 불린 녹두의 발아율이 가장 빨리 높아지고, 24시간은 오히려 조금 낮을 것이다.',
+ iv:'씨앗을 불린 시간',dv:'발아율(20알 중 싹 튼 비율)',unit:'%',
+ cv:['같은 봉지의 녹두 20알씩','젖은 키친타월 위','같은 온도의 방, 어두운 곳','하루 2번 분무'],
+ groups:['0시간','6시간','12시간','24시간'],trials:3,
+ pts:{label:'경과',unit:'일',xs:[1,2,3,4,5,6]},ana:'trend',
+ days:'7일(불리기 1일 + 관찰 6일)',diff:1,cost:'녹두 약 3천원',
+ mats:['녹두 240알(20알×4조건×3접시)','접시 12개, 키친타월','분무기','라벨 스티커'],
+ steps:['24시간 조건부터 시작해 시차를 두고 불려서 같은 시각에 끝나게 한다.','접시 12개에 젖은 키친타월을 깔고 20알씩 올린다.','매일 같은 시간에 뿌리가 2mm 이상 나온 씨앗 수를 세서 %로 적는다.','사진과 함께 껍질 상태, 곰팡이 여부를 기록한다.'],
+ safety:'곰팡이가 핀 접시는 맨손으로 만지지 말기.',
+ distinct:'공개된 수상작에 씨앗 불림 시간 주제는 확인되지 않았다.',
+ kw:['녹두 침지 시간 발아율','종자 침지 발아','seed soaking time germination'],
+ deeper:'"절반이 싹 튼 날(T50)"을 그래프에서 읽어 조건별로 비교해 보자.'},
+
+{id:'M06',code:'A4',title:'천연 재료 처리에 따른 사과 단면의 갈변 속도',
+ en:{title:'Effect of Natural Treatments on the Browning Rate of Cut Apples',iv:'treatment',dv:'surface brightness'},
+ q:'레몬즙·소금물·꿀물·설탕물을 바른 사과는 갈색으로 변하는 속도가 어떻게 다를까?',
+ why:'도시락에 넣은 사과가 점심때 갈색이 되어 있었다. 집에 있는 재료로 갈변을 가장 잘 막는 방법을 찾고 싶었다.',
+ theory:'사과를 자르면 세포 속 폴리페놀 산화효소(PPO)가 공기 중 산소와 만나 폴리페놀을 갈색 물질로 바꾼다. 산(레몬즙의 비타민C·구연산)은 효소 작용을 약하게 하고, 소금물·꿀물은 표면에 막을 만들거나 산소와의 접촉을 줄인다.',
+ hyp:'레몬즙을 바른 사과가 가장 늦게 갈변할 것이다.',
+ iv:'사과 단면에 바른 물질',dv:'단면 밝기(사진에서 추출한 밝기값 0~255)',unit:'밝기',
+ cv:['같은 사과에서 자른 조각','같은 두께(1cm)','실온, 같은 조명 아래 같은 위치에서 촬영','처리 시간 30초'],
+ groups:['처리 없음(기준)','레몬즙','소금물(1%)','꿀물(10%)','설탕물(10%)'],trials:3,
+ pts:{label:'경과 시간',unit:'시간',xs:[0,1,2,4,8,24]},ana:'trend',
+ days:'2일',diff:1,cost:'약 5천원',
+ mats:['사과 2개','레몬즙, 소금, 꿀, 설탕','흰 종이 위 같은 조명','스마트폰(사진) + 색상 추출 앱(예: Color Grab) 또는 이 사이트의 밝기 측정기'],
+ steps:['사과를 1cm 두께로 15조각 자른다(5조건×3).','각 물질에 30초 담갔다 꺼내 흰 종이 위에 놓는다.','0·1·2·4·8·24시간마다 같은 위치·조명에서 사진을 찍는다.','사진을 "관찰 기록"에 올리면 가운데 부분 밝기가 자동 계산된다. 그 값을 표에 적는다.'],
+ safety:'칼은 보호자와 함께 사용하기.',
+ distinct:'공개된 수상작 중 갈변 주제는 확인되지 않았다.',
+ kw:['사과 갈변 방지 천연물질','PPO 갈변 억제','apple browning inhibition lemon'],
+ deeper:'밝기 대신 "갈색 정도(R-B 값)"도 계산해 두 지표가 같은 결론을 주는지 확인해 보자.'},
+
+{id:'M07',code:'N5',title:'물 온도와 세제 사용에 따른 접시 기름때 제거율',
+ en:{title:'Grease Removal Rate from Dishes by Water Temperature and Detergent Use',iv:'water temperature and detergent',dv:'grease removal rate'},
+ q:'찬물·미지근한 물·뜨거운 물에서 세제를 쓸 때와 쓰지 않을 때 기름때는 얼마나 지워질까?',
+ why:'설거지를 도우면서 찬물로는 기름이 잘 안 지워진다는 것을 느꼈다. 온도와 세제가 각각 얼마나 중요한지 숫자로 비교하고 싶었다.',
+ theory:'기름은 물과 섞이지 않는다. 세제의 계면활성제는 한쪽은 물을, 다른 쪽은 기름을 좋아하는 구조여서 기름을 작은 덩어리(미셀)로 감싸 물에 씻겨 나가게 한다. 온도가 높으면 기름이 묽어져 잘 떨어진다.',
+ hyp:'뜨거운 물+세제의 제거율이 가장 높고, 찬물만 쓸 때가 가장 낮을 것이다.',
+ iv:'물 온도와 세제 유무',dv:'기름 제거율 = (닦기 전 기름 무게 - 닦은 후 남은 무게)/닦기 전 기름 무게 × 100',unit:'%',
+ cv:['같은 플라스틱 뚜껑(작은 접시 대신)','식용유 1g + 버터 1g 바르기','같은 스펀지, 10번 문지르기','세제 1방울'],
+ groups:['찬물(약 10°C)+세제','미지근한 물(약 30°C)+세제','뜨거운 물(약 45°C)+세제','뜨거운 물만'],trials:3,
+ pts:{label:'측정',unit:'',cats:['제거율']},ana:'final',
+ days:'2일',diff:2,cost:'0.01g 전자저울 약 1만원',
+ mats:['0.01g 전자저울','같은 플라스틱 뚜껑 4개(반복 사용)','식용유, 버터','주방세제, 스펀지','온도계'],
+ steps:['뚜껑 무게를 잰다(A).','식용유와 버터를 바르고 무게를 잰다(B). 기름 무게 = B-A','조건의 물로 10번 문지르고 헹군 뒤 완전히 말려 무게를 잰다(C).','제거율 = (B-C)/(B-A)×100 을 계산해 적는다.','조건마다 3번 반복한다.'],
+ safety:'45°C 이상 뜨거운 물은 쓰지 않기. 고무장갑 착용.',
+ distinct:'공개된 화학 분야 수상작(2025 "페인트 스프레이 제거")은 화강암 표면 낙서 제거이며, 이 연구는 생활 기름때와 세척 온도를 다룬다.',
+ kw:['계면활성제 기름 제거 온도','세제 세척력 수온','detergent grease removal temperature'],
+ deeper:'세제 양(0·1·2·3방울)을 바꾸는 실험을 추가하면 "필요 이상 세제를 쓰고 있는지"도 알 수 있다.'},
+
+{id:'M08',code:'N5',title:'생활 물질을 이용한 친환경 제설제의 얼음 녹임 효과',
+ en:{title:'Ice-Melting Effect of Household Substances as Eco-friendly De-icers',iv:'de-icing substance',dv:'melted water mass'},
+ q:'소금·설탕·베이킹소다·염화칼슘 중 같은 양으로 얼음을 가장 많이 녹이는 것은 무엇일까?',
+ why:'겨울마다 길에 뿌리는 제설제(염화칼슘)가 나무와 자동차에 해롭다는 뉴스를 보았다. 집에 있는 물질로 대신할 수 있는지 알아보고 싶었다.',
+ theory:'물에 다른 물질이 녹으면 어는점이 낮아지는 "어는점 내림" 현상이 일어난다. 같은 질량일 때 물속에서 더 많은 입자로 나뉘는 물질일수록 효과가 크다. 염화칼슘은 녹을 때 열을 내므로 얼음을 더 빨리 녹인다.',
+ hyp:'염화칼슘 > 소금 > 베이킹소다 > 설탕 순으로 얼음을 많이 녹일 것이다.',
+ iv:'얼음 위에 뿌린 물질',dv:'녹아서 생긴 물의 무게',unit:'g',
+ cv:['같은 얼음틀로 만든 얼음 100g','뿌리는 양 5g','같은 방 온도','10분마다 같은 방법으로 물 따라내기'],
+ groups:['아무것도 안 뿌림(기준)','소금','설탕','베이킹소다','염화칼슘(제설제)'],trials:3,
+ pts:{label:'경과 시간',unit:'분',xs:[10,20,30,40]},ana:'trend',
+ days:'3일',diff:1,cost:'염화칼슘 1kg 약 3천원',
+ mats:['얼음틀, 냉동실','전자저울(1g)','체(거름망)와 컵','소금, 설탕, 베이킹소다, 염화칼슘','장갑'],
+ steps:['얼음 100g을 거름망에 담고 아래에 무게를 잰 컵을 둔다.','물질 5g을 골고루 뿌린다.','10분마다 컵에 고인 물의 무게를 잰다(누적 값).','조건마다 3번 반복하고 방 온도를 함께 기록한다.'],
+ safety:'염화칼슘은 장갑을 끼고 다루고, 눈에 들어가지 않게 하기. 먹지 않기.',
+ distinct:'공개된 수상작 중 제설제 비교 주제는 확인되지 않았다.',
+ kw:['어는점 내림 제설제 비교','친환경 제설제','de-icer comparison salt sugar'],
+ deeper:'"녹인 얼음 1g당 가격"을 계산하면 경제적인 제설제를 제안할 수 있다.',
+ aux:{name:'방 온도',unit:'°C'}},
+
+{id:'M09',code:'N5',title:'식초 종류에 따른 달걀 껍데기의 용해 속도',
+ en:{title:'Dissolution Rate of Eggshells in Different Types of Vinegar',iv:'type of acid',dv:'eggshell mass loss'},
+ q:'양조식초·사과식초·현미식초·레몬즙 중 어떤 것이 달걀 껍데기를 가장 빨리 녹일까?',
+ why:'달걀을 식초에 담그면 껍데기가 녹는다는 영상을 보았다. 집에 있는 산성 물질마다 녹이는 속도가 다를지 궁금했다.',
+ theory:'달걀 껍데기의 주성분은 탄산칼슘(CaCO₃)이다. 식초의 아세트산과 반응하면 이산화탄소 기포가 생기며 껍데기가 녹는다. 산의 농도(산도)가 높을수록 반응이 빠르다. 제품 라벨의 산도(%)를 함께 적어 두면 결과 해석에 도움이 된다.',
+ hyp:'산도가 가장 높은 식초에서 껍데기가 가장 빨리 녹을 것이다.',
+ iv:'산성 액체의 종류',dv:'껍데기 질량 감소율',unit:'%',
+ cv:['껍데기 조각 2g','액체 50mL','같은 컵, 실온','측정 전 키친타월로 물기 제거'],
+ groups:['양조식초','사과식초','현미식초','레몬즙'],trials:3,
+ pts:{label:'경과 시간',unit:'시간',xs:[0,6,12,24,36,48]},ana:'trend',
+ days:'3일',diff:1,cost:'약 5천원',
+ mats:['달걀 껍데기(속껍질 제거)','식초 3종, 레몬즙','0.01g 저울','컵 12개'],
+ steps:['껍데기를 씻어 말리고 2g씩 12개로 나눈다.','각 컵에 액체 50mL를 붓고 껍데기를 넣는다(라벨의 산도 기록).','정해진 시간마다 꺼내 물기를 닦고 무게를 잰 뒤 다시 넣는다.','감소율 = (처음 무게 - 잰 무게)/처음 무게 × 100'],
+ safety:'식초 냄새가 강하므로 환기하기.',
+ distinct:'공개된 수상작 중 달걀 껍데기·식초 반응 주제는 확인되지 않았다.',
+ kw:['달걀껍질 탄산칼슘 식초 반응','acid eggshell dissolution rate'],
+ deeper:'산도(%)를 가로축, 24시간 감소율을 세로축으로 그리면 산도와 반응속도의 관계가 보인다.'},
+
+{id:'M10',code:'N4',title:'겨울철 실내 가습 방법에 따른 방 습도 변화',
+ en:{title:'Changes in Room Humidity by Indoor Humidifying Methods in Winter',iv:'humidifying method',dv:'relative humidity'},
+ q:'젖은 수건, 물컵, 빨래 널기, 가습기 중 어떤 방법이 방의 습도를 가장 많이 올릴까?',
+ why:'겨울에 아침마다 목이 건조했다. 가습기가 없을 때도 쓸 수 있는 방법이 실제로 효과가 있는지 확인하고 싶었다.',
+ theory:'상대습도는 공기가 품을 수 있는 최대 수증기량 대비 실제 수증기량의 비율(%)이다. 겨울에는 난방으로 기온이 오르면서 상대습도가 낮아진다. 물이 증발하는 속도는 물의 표면적, 온도, 바람에 따라 커진다.',
+ hyp:'표면적이 넓은 빨래 널기가 가습기 다음으로 습도를 많이 올릴 것이다.',
+ iv:'가습 방법',dv:'방의 상대습도',unit:'%',
+ cv:['같은 방, 문 닫기','같은 시각에 시작','온습도계 위치(바닥에서 1m)','난방 설정 같게'],
+ groups:['아무것도 안 함(기준)','젖은 수건 2장','물컵 4개','빨래 건조대','가습기'],trials:2,
+ pts:{label:'경과 시간',unit:'분',xs:[0,30,60,90,120]},ana:'trend',
+ days:'10일(조건별 2일)',diff:1,cost:'디지털 온습도계 약 5천원',
+ mats:['디지털 온습도계','수건, 컵, 빨래','(있다면) 가습기'],
+ steps:['매일 같은 시각(예: 저녁 8시)에 한 가지 조건을 시작한다.','0·30·60·90·120분에 습도를 적는다.','바깥 습도(날씨 앱)를 보조 측정값으로 기록한다.','조건마다 이틀씩 반복한다.'],
+ safety:'가습기 물은 매일 교체하기.',
+ distinct:'공개된 지구과학/환경 수상작(2025 "도랑 생태계")과 달리 실내 공기 질을 다룬다.',
+ kw:['실내 가습 방법 습도 변화','젖은 수건 가습 효과','indoor humidity wet towel'],
+ deeper:'120분 동안 오른 습도를 "사용한 물의 양"으로 나눠 효율을 비교해 보자.',
+ aux:{name:'바깥 습도',unit:'%'}},
+
+{id:'M11',code:'N4',title:'12월 저녁 달의 위상과 위치 관측 — 맨눈 관측과 천문 자료 비교',
+ en:{title:'Observing the Phase and Position of the December Evening Moon Compared with Astronomical Data',iv:'date',dv:'illuminated fraction'},
+ q:'12월 11일~20일 저녁, 내가 관측한 달의 밝은 부분 비율은 한국천문연구원 자료와 얼마나 일치할까?',
+ why:'달 모양이 매일 바뀐다는 것은 배웠지만 직접 매일 본 적은 없었다. 12월 9일 삭(그믐) 이후 달이 차오르는 과정을 직접 기록해 보고 싶었다.',
+ theory:'달은 스스로 빛을 내지 않고 햇빛을 반사한다. 달이 지구 둘레를 약 29.5일에 한 바퀴 돌면서 지구에서 보이는 밝은 부분의 비율(위상)이 바뀐다. 2026년 12월은 9일 무렵 삭, 17일 무렵 상현, 24일 무렵 보름이다. 삭 이후 달은 해가 진 뒤 남서쪽 하늘에서 보이며 날마다 약 50분씩 늦게 진다.',
+ hyp:'맨눈으로 추정한 밝은 부분 비율은 천문연구원 값과 ±10% 안에서 일치할 것이다.',
+ iv:'관측 날짜',dv:'달의 밝은 부분 비율',unit:'%',
+ cv:['같은 장소(아파트 베란다 등)','같은 시각(저녁 6시 30분)','같은 방법으로 촬영(줌 고정)'],
+ groups:['내 관측 추정값','천문연구원 자료값'],trials:1,
+ pts:{label:'12월 날짜',unit:'일',xs:[11,12,13,14,15,16,17,18,19,20]},ana:'trend',
+ days:'10일(12/11~12/20)',diff:1,cost:'0원',
+ mats:['스마트폰(사진)','나침반 앱, 각도 앱(달의 고도)','관측 일지','한국천문연구원 천문우주지식정보 "월령" 자료'],
+ steps:['매일 저녁 6시 30분에 같은 장소에서 달을 찾는다.','달 사진을 찍고 밝은 부분 비율을 원 그림 위에 그려 추정한다(%).','나침반 앱으로 방위, 각도 앱으로 고도를 적는다(관찰 일지).','천문연구원 월령 자료에서 같은 날의 값을 찾아 함께 적는다.','구름 때문에 못 본 날은 "관측 불가"로 기록한다.'],
+ safety:'밤에 혼자 옥상에 올라가지 않기. 보호자와 함께 관측.',
+ distinct:'공개된 수상작 중 달 위상 관측 주제는 확인되지 않았다.',
+ kw:['달의 위상 관측 탐구','월령 관측 기록','moon phase observation student'],
+ deeper:'매일 같은 시각의 달 위치(방위·고도)를 그림으로 이으면 달이 하루에 약 12~13°씩 동쪽으로 이동하는 것을 확인할 수 있다.',
+ aux:{name:'달의 고도',unit:'°'}},
+
+{id:'M12',code:'N4',title:'실내외 온도 차이와 창문 결로 면적의 관계',
+ en:{title:'Relationship between Indoor-Outdoor Temperature Difference and Window Condensation Area',iv:'temperature difference',dv:'condensation area'},
+ q:'바깥이 추울수록(실내외 온도 차가 클수록) 아침 창문의 결로 면적이 넓어질까? 방마다 다를까?',
+ why:'겨울 아침마다 창문에 물방울이 맺히고 곰팡이가 생기는 것을 보았다. 언제, 어느 방에서 결로가 많이 생기는지 알고 싶었다.',
+ theory:'공기 중 수증기는 차가운 면에 닿아 이슬점 아래로 식으면 물방울로 맺힌다(결로). 창문 유리는 바깥 공기에 식어 차갑기 때문에, 실내외 온도 차가 크고 실내 습도가 높을수록 결로가 많이 생긴다.',
+ hyp:'실내외 온도 차가 클수록 결로 면적이 넓어지고, 습도가 높은 주방 창에서 가장 넓을 것이다.',
+ iv:'실내외 온도 차(보조 측정값)',dv:'창문 결로 면적 비율',unit:'%',
+ cv:['매일 아침 7시 같은 시각','창문 위 같은 크기의 측정 구역(30×30cm, 격자 투명지)','커튼 상태 같게'],
+ groups:['거실 창','안방 창','주방 창'],trials:1,
+ pts:{label:'관측일',unit:'일차',xs:[1,2,3,4,5,6,7,8,9,10]},ana:'corr',
+ days:'10일',diff:1,cost:'투명 OHP 필름 약 2천원',
+ mats:['투명 필름에 3cm 격자(100칸) 그리기','온도계(실내), 날씨 앱(실외)','스마트폰'],
+ steps:['창문마다 30×30cm 측정 구역을 테이프로 표시한다.','매일 아침 7시, 격자 필름을 대고 물방울이 덮인 칸 수를 센다(칸 수 = %).','실내 온도와 바깥 기온을 적고 온도 차를 보조 측정값에 기록한다.','사진을 찍어 관찰 일지에 올린다.'],
+ safety:'창문에 기대지 않기.',
+ distinct:'공개된 수상작 중 결로 관측 주제는 확인되지 않았다.',
+ kw:['창문 결로 실내외 온도차','결로 발생 조건 이슬점','window condensation temperature difference'],
+ deeper:'실내 습도도 함께 재서 이슬점을 계산하면 "결로가 생길지 미리 예측하는 표"를 만들 수 있다.',
+ aux:{name:'실내외 온도 차',unit:'°C'}},
+
+{id:'M13',code:'N3',title:'사람의 가위바위보 선택은 무작위일까? — 직전 결과에 따른 다음 선택 분석',
+ en:{title:'Are Rock-Paper-Scissors Choices Random? Analysis of Choices after the Previous Result',iv:'previous round result',dv:'next choice'},
+ q:'가위바위보에서 이긴 사람·진 사람·비긴 사람은 다음 판에 같은 손을 낼까, 바꿀까?',
+ why:'친구들과 가위바위보를 하다 보면 이긴 사람이 같은 것을 또 내는 것 같았다. 사람의 선택이 정말 1/3씩 무작위인지 통계로 확인하고 싶었다.',
+ theory:'완전히 무작위라면 각 선택의 확률은 1/3(약 33.3%)이다. 관찰한 비율이 33.3%에서 많이 벗어나는지는 카이제곱 검정으로 판단할 수 있다. 사람은 이기면 유지하고 지면 바꾸는 경향(Win-Stay, Lose-Shift)이 있다는 연구가 있다.',
+ hyp:'이긴 사람은 같은 손을 유지하고, 진 사람은 바꾸는 비율이 33.3%보다 높을 것이다.',
+ iv:'직전 판의 결과(이김·비김·짐)',dv:'다음 판의 선택 유형(횟수)',unit:'회',
+ cv:['같은 규칙(전략 미리 말하지 않기)','1명과 연속 30판','기록자가 따로 기록'],
+ groups:['직전에 이김','직전에 비김','직전에 짐'],trials:1,
+ pts:{label:'다음 판 선택',unit:'',cats:['같은 손 유지','이기는 손으로 바꿈','지는 손으로 바꿈']},ana:'count',
+ days:'5~7일',diff:2,cost:'0원',
+ mats:['기록지(또는 이 사이트)','참여자 10명 이상(가족·친구, 동의 받기)'],
+ steps:['참여자 2명이 30판 연속 가위바위보를 하고 기록자가 모든 판을 적는다.','각 판마다 "직전 결과"와 "다음 판 선택 유형"을 분류한다.','분류한 횟수를 표에 더해 간다(목표: 총 300판 이상).','결과가 33.3%와 얼마나 다른지 분석 탭에서 확인한다.'],
+ safety:'참여자에게 연구 목적을 설명하고 이름은 기록하지 않기.',
+ distinct:'공개된 수학 분야 수상작(ISEF 수학 분야)과 겹치는 주제는 확인되지 않았다. 2017 금상 "색구분능력 통계 연구"는 지각 연구로 이 연구와 다르다.',
+ kw:['가위바위보 승리유지 패배전환','rock paper scissors win-stay lose-shift','카이제곱 검정 중학생'],
+ deeper:'"초등학생 vs 어른"처럼 집단을 나누어 비교하면 나이에 따라 패턴이 다른지 알 수 있다.'},
+
+{id:'M14',code:'N3',title:'시간대별 아파트 엘리베이터 대기 시간 측정과 혼잡 예측',
+ en:{title:'Measuring Apartment Elevator Waiting Time by Time of Day',iv:'time of day',dv:'waiting time'},
+ q:'우리 아파트 엘리베이터는 어느 시간대에 가장 오래 기다릴까? 평균과 최댓값은 얼마일까?',
+ why:'아침 등교 시간에 엘리베이터를 오래 기다려 지각할 뻔했다. 시간대별 대기 시간을 재서 가장 빠른 출발 시각을 찾고 싶었다.',
+ theory:'대기 시간은 매번 달라지는 확률 변수다. 평균은 대표값, 표준편차는 흩어진 정도를 나타낸다. 이용자가 몰리는 시간에는 엘리베이터가 여러 층에 멈추면서 대기 시간이 길어진다.',
+ hyp:'아침 7시 30분~8시 대기 시간이 다른 시간대보다 2배 이상 길 것이다.',
+ iv:'시간대',dv:'버튼을 누른 뒤 문이 열릴 때까지 시간',unit:'초',
+ cv:['같은 층, 같은 엘리베이터','버튼 누른 순간부터 스톱워치','평일만 측정'],
+ groups:['아침 7:30~8:00','오후 3:00~5:00','저녁 7:00~9:00'],trials:10,
+ pts:{label:'측정',unit:'',cats:['대기 시간']},ana:'final',
+ days:'10일',diff:1,cost:'0원',
+ mats:['스톱워치(스마트폰)','기록지'],
+ steps:['시간대마다 하루 1~2회씩, 10일 동안 총 10번 이상 잰다.','엘리베이터가 있던 층도 관찰 일지에 적는다.','표에 초 단위로 기록한다(칸이 부족하면 반복 수를 늘린다).','분석 탭에서 평균·표준편차·최댓값을 비교한다.'],
+ safety:'측정하느라 이웃에게 불편을 주지 않기.',
+ distinct:'공개된 수상작 중 엘리베이터 대기시간 주제는 확인되지 않았다.',
+ kw:['엘리베이터 대기시간 통계','elevator waiting time distribution'],
+ deeper:'엘리베이터가 없다면 같은 방법으로 버스 정류장 대기 시간을 재도 된다.'},
+
+{id:'M15',code:'A1',title:'종이 접는 구조에 따른 종이 다리의 최대 하중',
+ en:{title:'Maximum Load of Paper Bridges by Folding Structure',iv:'folding structure',dv:'maximum load'},
+ q:'A4 종이 한 장을 평평하게·주름(아코디언)·삼각 기둥·원통으로 접으면 버티는 무게는 얼마나 다를까?',
+ why:'골판지 상자가 가벼운데도 튼튼한 이유가 안쪽의 주름 구조 때문이라는 것을 알았다. 접는 모양만 바꿔도 강도가 얼마나 달라지는지 직접 재 보고 싶었다.',
+ theory:'같은 재료라도 단면 모양에 따라 휘어짐에 버티는 힘이 다르다. 재료를 중심축에서 멀리 배치할수록(높이를 키울수록) 단면2차모멘트가 커져 잘 휘지 않는다. 골판지, 철판 지붕, 다리 트러스가 이 원리를 쓴다.',
+ hyp:'주름(아코디언) 구조가 가장 큰 하중을 버틸 것이다.',
+ iv:'종이를 접는 구조',dv:'무너지기 직전까지 올린 무게',unit:'g',
+ cv:['같은 A4 종이(80g/m²) 1장','책 2권 사이 간격 15cm','무게는 동전/물컵으로 10g씩 추가','종이 다리 길이 같게'],
+ groups:['평평함(기준)','주름(아코디언, 1cm 간격)','삼각 기둥 3개','원통 3개'],trials:3,
+ pts:{label:'측정',unit:'',cats:['최대 하중']},ana:'final',
+ days:'2일',diff:1,cost:'0원',
+ mats:['A4 종이 12장','같은 높이 책 2묶음','종이컵 + 물(또는 100원 동전, 1개 5.42g)','주방 저울, 자, 테이프'],
+ steps:['구조마다 종이 다리를 3개씩 만든다.','책 사이 15cm 간격에 다리를 걸치고 가운데에 종이컵을 놓는다.','종이컵에 물을 10g씩 붓다가 다리가 무너지면 직전 무게를 기록한다.','무너진 모양을 사진으로 찍어 관찰 일지에 올린다.'],
+ safety:'물을 흘리면 바로 닦기.',
+ distinct:'공개된 공학 분야 수상작(CCTV 반사경, 휠체어 경사각 측정)과 겹치지 않는다.',
+ kw:['종이 다리 구조 강도','paper bridge folding strength','단면2차모멘트 골판지'],
+ deeper:'"버틴 무게 ÷ 종이 무게(약 5g)"로 효율을 계산하면 실제 다리 설계와 연결할 수 있다.'},
+
+{id:'M16',code:'A5',title:'잠들기 전 스마트폰 사용 시간과 잠들기까지 걸린 시간',
+ en:{title:'Bedtime Smartphone Use and Sleep Onset Time',iv:'smartphone use before bed',dv:'sleep onset time'},
+ q:'자기 전 스마트폰을 0분·30분·60분 사용하면 잠드는 데 걸리는 시간이 달라질까?',
+ why:'자기 전에 휴대폰을 오래 보면 잠이 늦게 오는 것 같았다. 나와 가족이 직접 실험해서 확인하고 싶었다.',
+ theory:'스마트폰 화면의 파란빛과 흥미로운 콘텐츠는 잠을 부르는 호르몬인 멜라토닌 분비를 늦추고 뇌를 깨어 있게 한다. 잠들기까지 걸린 시간(수면 잠복기)은 스마트워치나 수면 앱으로 측정하거나, 다음 날 아침 스스로 기록할 수 있다.',
+ hyp:'자기 전 스마트폰을 60분 사용한 날 잠드는 시간이 가장 길 것이다.',
+ iv:'잠들기 직전 스마트폰 사용 시간',dv:'불을 끈 뒤 잠들기까지 걸린 시간',unit:'분',
+ cv:['같은 취침 시각(밤 11시)','카페인 음료 금지','같은 방, 같은 조명'],
+ groups:['0분(기준)','30분','60분'],trials:3,
+ pts:{label:'측정',unit:'',cats:['잠들기까지 걸린 시간']},ana:'final',
+ days:'9일(조건별 3일)',diff:1,cost:'0원(수면 앱 무료)',
+ mats:['수면 기록 앱 또는 스마트워치','수면 일지'],
+ steps:['조건을 날마다 섞어서 정한다(예: 0-30-60-30-0-60…).','취침 전 정해진 시간만 스마트폰을 사용하고 11시에 불을 끈다.','앱 기록 또는 다음 날 아침 스스로 추정한 시간을 적는다.','참여한 가족이 있으면 반복 칸에 추가한다.'],
+ safety:'수면이 너무 부족해지면 실험을 멈추기. 가족 참여는 동의 받기.',
+ distinct:'공개된 의학/건강 수상작(CPR 피드백, 무성증 보조)과 다르게 생활 습관과 수면을 다룬다.',
+ kw:['취침 전 스마트폰 수면 잠복기','청소년 스마트폰 수면','bedtime screen time sleep latency'],
+ deeper:'"화면 밝기 최저+야간 모드"를 네 번째 조건으로 추가하면 해결책까지 제안할 수 있다.'},
+
+{id:'M17',code:'A7',title:'우리 집 생활 쓰레기 종류별 배출량 측정과 감량 실천 효과',
+ en:{title:'Measuring Household Waste by Type and the Effect of Reduction Practices',iv:'reduction practice',dv:'waste mass'},
+ q:'우리 집은 5일 동안 어떤 쓰레기를 얼마나 버릴까? 감량 실천을 하면 얼마나 줄어들까?',
+ why:'분리배출을 하면서 생각보다 플라스틱이 많다고 느꼈다. 정확한 양을 재고, 실천으로 얼마나 줄일 수 있는지 확인하고 싶었다.',
+ theory:'생활 폐기물은 일반·플라스틱·종이·음식물·캔/유리 등으로 나뉜다. 측정하지 않으면 개선 효과를 알 수 없으므로, 기준 기간(평소)과 실천 기간을 같은 길이로 비교하는 "사전-사후 비교" 방법을 쓴다.',
+ hyp:'감량 실천 기간에는 쓰레기 총량이 20% 이상 줄고, 플라스틱이 가장 많이 줄 것이다.',
+ iv:'감량 실천 여부',dv:'5일 동안 버린 쓰레기 무게',unit:'g',
+ cv:['같은 가족 인원','같은 저울','같은 분류 기준','기간 길이 5일씩'],
+ groups:['평소 5일(기준)','감량 실천 5일'],trials:1,
+ pts:{label:'쓰레기 종류',unit:'',cats:['일반쓰레기','플라스틱','종이','음식물','캔·유리','비닐']},ana:'cat',
+ days:'10일',diff:1,cost:'0원',
+ mats:['주방 저울 또는 체중계','분류 봉투','기록표'],
+ steps:['처음 5일: 평소처럼 버리면서 버릴 때마다 종류별로 무게를 잰다.','가족회의로 감량 실천 3가지를 정한다(예: 장바구니, 텀블러, 배달 줄이기).','다음 5일: 실천하며 똑같이 잰다.','종류별 5일 합계를 표에 적는다.'],
+ safety:'음식물 쓰레기는 위생 장갑 사용.',
+ distinct:'공개된 환경공학 수상작(2017 "우렁이 부산물 농자재")은 부산물 재활용 연구이고, 이 연구는 가정 배출량 측정과 행동 변화를 다룬다.',
+ kw:['가정 생활폐기물 배출량 조사','쓰레기 감량 실천 효과','household waste audit'],
+ deeper:'1인당 하루 배출량을 계산해 환경부 통계와 비교하면 우리 집의 위치를 알 수 있다.'},
+
+{id:'M18',code:'C2',title:'소음 종류에 따른 2분 계산 문제 정답 수',
+ en:{title:'Effect of Background Noise Type on 2-Minute Arithmetic Performance',iv:'background noise type',dv:'number of correct answers'},
+ q:'조용한 방, 생활 소음, 가사 없는 음악, TV 대화 소리 중 어떤 환경에서 계산 문제를 가장 많이 맞힐까?',
+ why:'공부할 때 음악을 듣는 것이 도움이 되는지 친구들과 의견이 달랐다. 직접 실험으로 확인하고 싶었다.',
+ theory:'사람의 작업 기억은 한 번에 처리할 수 있는 양이 제한되어 있다. 말소리처럼 의미가 있는 소음은 언어 처리를 방해하는 "무관련 말소리 효과"를 일으킨다. 소음 크기는 스마트폰 소음 측정 앱으로 dB 단위로 잴 수 있다.',
+ hyp:'TV 대화 소리 조건에서 정답 수가 가장 적을 것이다.',
+ iv:'배경 소음의 종류(dB도 기록)',dv:'2분 동안 맞힌 계산 문제 수',unit:'개',
+ cv:['같은 난이도 문제지(두 자리 덧셈·뺄셈 100문제, 조건마다 다른 문제)','소리 크기 약 60dB','같은 시각, 같은 자리'],
+ groups:['조용함','생활 소음(청소기 등 녹음)','가사 없는 음악','TV 대화 소리'],trials:4,
+ pts:{label:'측정',unit:'',cats:['정답 수']},ana:'final',
+ days:'4일',diff:1,cost:'0원',
+ mats:['계산 문제지 16장(이 사이트에서 인쇄 가능)','소음 측정 앱','스톱워치','참여자 4명(가족·친구, 동의 받기)'],
+ steps:['참여자별로 조건 순서를 섞는다(순서 효과 방지).','소리를 틀고 소음 앱으로 약 60dB인지 확인한다.','2분 동안 문제를 풀고 정답 수를 센다.','참여자 4명 결과를 반복 칸에 적는다.'],
+ safety:'참여자 이름 대신 A·B·C·D로 기록하기.',
+ distinct:'2017 금상 "색구분능력 통계 연구"는 시각 지각을, 이 연구는 청각 소음과 집중을 다룬다.',
+ kw:['무관련 말소리 효과','배경음악 계산 수행','irrelevant speech effect arithmetic'],
+ deeper:'참여자를 8명 이상으로 늘리면 결과를 더 믿을 수 있다.',
+ aux:{name:'측정 소음',unit:'dB'}},
+
+{id:'M19',code:'A3',title:'충전 방법과 케이스 유무에 따른 스마트폰 배터리 온도 변화',
+ en:{title:'Smartphone Battery Temperature by Charging Method and Phone Case',iv:'charging condition',dv:'battery temperature'},
+ q:'케이스를 씌우거나 고속 충전기를 쓰면 충전 중 배터리 온도가 얼마나 더 올라갈까?',
+ why:'충전할 때 휴대폰이 뜨거워져서 배터리 수명이 걱정되었다. 어떤 충전 습관이 온도를 낮추는지 알고 싶었다.',
+ theory:'배터리를 충전할 때는 전기 에너지 일부가 열로 바뀐다. 전류가 클수록(고속 충전) 열이 더 많이 생기고, 케이스는 열이 빠져나가는 것을 막는다. 리튬이온 배터리는 높은 온도에서 오래 있으면 수명이 줄어든다.',
+ hyp:'고속 충전 + 케이스 조건에서 온도가 가장 높이 올라갈 것이다.',
+ iv:'충전 조건',dv:'배터리 온도(앱 표시)',unit:'°C',
+ cv:['같은 휴대폰','시작 배터리 20%','충전 중 화면 끄기','책상 위, 방 온도 기록'],
+ groups:['일반 충전·케이스 없음(기준)','일반 충전·케이스','고속 충전·케이스 없음','고속 충전·케이스'],trials:2,
+ pts:{label:'충전 시간',unit:'분',xs:[0,10,20,30,40,50,60]},ana:'trend',
+ days:'8일(하루 1회)',diff:1,cost:'0원(배터리 온도 앱 무료)',
+ mats:['스마트폰, 케이스','일반 충전기와 고속 충전기','배터리 온도 표시 앱(AccuBattery 등)'],
+ steps:['배터리를 20%까지 사용한 뒤 휴대폰을 10분 식힌다.','조건대로 충전을 시작하고 10분마다 배터리 온도를 적는다.','하루 한 조건씩, 조건마다 2번 반복한다.','방 온도를 보조 측정값에 기록한다.'],
+ safety:'이불·베개 위에서는 실험하지 않기. 45°C를 넘으면 즉시 충전을 멈추기.',
+ distinct:'2017 은상 "폐건전지 전력 연구"는 버려지는 전력의 재활용을, 이 연구는 충전 습관과 발열을 다룬다.',
+ kw:['스마트폰 충전 발열 케이스','고속충전 배터리 온도','smartphone charging temperature case'],
+ deeper:'60분 동안 충전된 %도 함께 적으면 "온도 1°C 올라갈 때 얻는 충전량"을 비교할 수 있다.',
+ aux:{name:'방 온도',unit:'°C'}},
+
+{id:'M20',code:'N1',title:'신발 밑창과 바닥 상태에 따른 미끄럼 마찰 — 빙판길 안전',
+ en:{title:'Static Friction of Shoe Soles on Dry, Wet, and Icy Surfaces',iv:'shoe type and surface',dv:'slip angle'},
+ q:'운동화·구두·부츠·슬리퍼는 마른 판·젖은 판·얼음 판에서 각각 몇 도 기울였을 때 미끄러질까?',
+ why:'겨울에 빙판길에서 넘어질 뻔했다. 어떤 신발이 미끄럼에 강한지 숫자로 비교해서 가족에게 알려 주고 싶었다.',
+ theory:'물체를 경사면에 놓고 천천히 기울이면 어느 각도에서 미끄러지기 시작한다. 그 각도를 θ라 하면 최대 정지 마찰 계수 μ = tanθ 이다. 물이나 얼음은 바닥과 밑창 사이를 미끄럽게 해서 μ를 크게 줄인다.',
+ hyp:'모든 신발이 얼음 판에서 가장 작은 각도에서 미끄러지고, 홈이 깊은 부츠가 가장 잘 버틸 것이다.',
+ iv:'신발 종류와 바닥 상태',dv:'미끄러지기 시작한 경사각',unit:'°',
+ cv:['신발 안에 같은 무게(500g 물병) 넣기','같은 나무판','천천히 일정하게 기울이기','각도 앱 사용'],
+ groups:['운동화','구두','부츠','슬리퍼'],trials:3,
+ pts:{label:'바닥 상태',unit:'',cats:['마른 판','젖은 판','얼음 판(쟁반에 얼린 물)']},ana:'cat',
+ days:'3일',diff:2,cost:'0원',
+ mats:['나무판 또는 큰 도마','넓은 쟁반(얼음 판용, 냉동실)','스마트폰 각도 앱','신발 4켤레(한 짝씩)','500g 물병'],
+ steps:['신발 안에 500g 물병을 넣는다.','판을 천천히 기울이다 신발이 움직이기 시작하는 각도를 각도 앱으로 읽는다.','마른 판 → 젖은 판 → 얼음 판 순으로 3번씩 잰다.','μ = tan(각도)는 분석 탭에서 자동 계산된다.'],
+ safety:'얼음 판은 바닥에 수건을 깔고 사용하기.',
+ distinct:'공개된 물리학 수상작(ISEF 물리 분야, 기름막 분리)과 다른 마찰·안전 주제이다.',
+ kw:['신발 밑창 마찰계수 경사각','빙판 미끄럼 마찰','shoe sole friction ice incline'],
+ deeper:'밑창 홈의 깊이(mm)를 재서 μ와 비교하면 "홈 깊이가 클수록 안전한가"를 검증할 수 있다.'}
+];
+
+/* =========================== 기본 도구 =========================== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl2br=s=>esc(s).replace(/\n/g,'<br>');
+const CATN={N1:'물리학',N2:'생물학',N3:'수학',N4:'지구과학/환경',N5:'화학',A1:'공학',A2:'로봇/인공지능',A3:'에너지/재료공학',A4:'응용생명과학',A5:'의학/건강',A6:'시스템/소프트웨어',A7:'환경공학',C1:'발명/디자인',C2:'인문사회/예술'};
+const CATC={N:'#2f6fde',A:'#0e9f8e',C:'#7a4fd6'};
+const COLORS=['#13294b','#0e9f8e','#f2a516','#e0485a','#7a4fd6','#2f6fde','#8a5a2b'];
+const STEPN=['연구 계획','선행연구·중복확인','관찰 기록','자동 분석','결론','보고서 완성','발표·제출'];
+const byId=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const TOOLS={M06:'bright',M18:'math',H08:'vitc'};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+let S;try{S=JSON.parse(localStorage.getItem(SITE.key))||{}}catch(e){S={}}
+S.p=S.p||{};
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SITE.key,JSON.stringify(S))}catch(e){toast('⚠ 브라우저 저장 공간이 부족해요. 사진을 줄이거나 [백업]으로 파일 저장하세요.')}},250)}
+const num=v=>{if(v===''||v==null)return null;const n=parseFloat(String(v).replace(/,/g,'.').replace(/[^0-9.\-eE]/g,''));return isFinite(n)?n:null};
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const sd=a=>{if(a.length<2)return null;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+function fmt(v,d){if(v==null||!isFinite(v))return '–';if(d==null){const a=Math.abs(v);d=a>=1000?0:a>=100?1:a>=1?2:3}return (+v.toFixed(d)).toLocaleString('ko-KR',{maximumFractionDigits:d})}
+const fmtT=v=>{const a=Math.abs(v);return (+v.toFixed(a>=100?0:a>=1?2:3)).toString()};
+function pfmt(p){return p==null?'–':p<0.001?'< 0.001':p.toFixed(3)}
+/* =========================== 통계 =========================== */
+function linreg(X,Y){const n=X.length;if(n<2)return null;const mx=mean(X),my=mean(Y);let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(X[i]-mx)*(Y[i]-my);sxx+=(X[i]-mx)**2;syy+=(Y[i]-my)**2}if(sxx===0)return null;const b=sxy/sxx,a=my-b*mx,r=syy===0?0:sxy/Math.sqrt(sxx*syy);return{b,a,r,r2:r*r,n}}
+function gammaln(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,tmp=x+5.5;tmp-=(x+0.5)*Math.log(tmp);let ser=1.000000000190015;for(const ci of c)ser+=ci/++y;return -tmp+Math.log(2.5066282746310005*ser/x)}
+function betacf(a,b,x){const FP=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<FP)d=FP;d=1/d;let h=d;for(let m=1;m<=300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FP)d=FP;c=1+aa/c;if(Math.abs(c)<FP)c=FP;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FP)d=FP;c=1+aa/c;if(Math.abs(c)<FP)c=FP;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(gammaln(a+b)-gammaln(a)-gammaln(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+const tP=(t,df)=>ibeta(df/2,0.5,df/(df+t*t));
+function welch(a,b){if(a.length<2||b.length<2)return null;const va=sd(a)**2/a.length,vb=sd(b)**2/b.length;if(va+vb===0)return null;const t=(mean(a)-mean(b))/Math.sqrt(va+vb),df=(va+vb)**2/(va*va/(a.length-1)+vb*vb/(b.length-1));return{t,df,p:tP(Math.abs(t),df)}}
+function gammq(a,x){if(x<=0)return 1;if(x<a+1){let ap=a,sum=1/a,del=sum;for(let n=0;n<400;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*3e-12)break}return Math.max(0,1-sum*Math.exp(-x+a*Math.log(x)-gammaln(a)))}let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<400;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return Math.exp(-x+a*Math.log(x)-gammaln(a))*h}
+const chiP=(x,df)=>gammq(df/2,x/2);
+/* =========================== 차트 (SVG) =========================== */
+function ticks(a,b,n=5){if(!isFinite(a)||!isFinite(b))return[0,1];if(a===b){const d=Math.abs(a)*0.1||1;a-=d;b+=d}const st0=(b-a)/n,mag=Math.pow(10,Math.floor(Math.log10(st0))),e=st0/mag,st=(e>=7.5?10:e>=3.5?5:e>=1.5?2:1)*mag,lo=Math.floor(a/st+1e-9)*st,hi=Math.ceil(b/st-1e-9)*st,r=[];for(let v=lo;v<=hi+st/2;v+=st)r.push(+v.toFixed(10));return r}
+const tw=s=>[...String(s)].reduce((w,c)=>w+(c.charCodeAt(0)>0x2000?12.5:7.2),0);
+function legendL(names,w,l,r){let x=l,y=8,s='';names.forEach((n,i)=>{const lw=tw(n)+32;if(x+lw>w-r&&x>l){x=l;y+=20}s+=`<rect x="${x}" y="${y}" width="12" height="12" rx="3" fill="${COLORS[i%COLORS.length]}"/><text x="${x+16}" y="${y+11}" font-size="12" fill="#0f1b2d">${esc(n)}</text>`;x+=lw});return{svg:s,h:y+16}}
+function svgOpen(w,h){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;font-family:'Noto Sans KR','Malgun Gothic',sans-serif">`}
+function frame(w,h,m,xr,yr,xl,yl,xt,yt){const sx=v=>m.l+(v-xr[0])/((xr[1]-xr[0])||1)*(w-m.l-m.r),sy=v=>h-m.b-(v-yr[0])/((yr[1]-yr[0])||1)*(h-m.t-m.b);let s=`<rect width="${w}" height="${h}" fill="#fff"/>`;yt.forEach(v=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="#e8edf3"/><text x="${m.l-6}" y="${sy(v)+4}" font-size="11" text-anchor="end" fill="#6b7a90">${fmtT(v)}</text>`});if(xt)xt.forEach(v=>{s+=`<text x="${sx(v)}" y="${h-m.b+16}" font-size="11" text-anchor="middle" fill="#6b7a90">${fmtT(v)}</text>`});s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${h-m.b}" y2="${h-m.b}" stroke="#3a4a63"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${h-m.b}" stroke="#3a4a63"/>`;if(xl)s+=`<text x="${(m.l+w-m.r)/2}" y="${h-8}" font-size="12" text-anchor="middle" fill="#3a4a63">${esc(xl)}</text>`;s+=`<text transform="translate(15 ${(m.t+h-m.b)/2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#3a4a63">${esc(yl)}</text>`;return{sx,sy,s}}
+function lineSVG(series,o){const w=680,h=370,L=legendL(series.map(s=>s.name),w,60,16),m={l:60,r:16,t:L.h+16,b:46};const all=series.flatMap(s=>s.pts);if(!all.length)return '';const X=all.map(p=>p[0]),Y=all.flatMap(p=>[p[1]-(p[2]||0),p[1]+(p[2]||0)]);(o.fits||[]).forEach(f=>f.pts.forEach(p=>Y.push(p[1])));const xt=ticks(Math.min(...X),Math.max(...X)),yt=ticks(Math.min(...Y),Math.max(...Y));const F=frame(w,h,m,[xt[0],xt.at(-1)],[yt[0],yt.at(-1)],o.xl,o.yl,xt,yt);let s=svgOpen(w,h)+F.s+L.svg;if(o.ref!=null)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${F.sy(o.ref)}" y2="${F.sy(o.ref)}" stroke="#e0485a" stroke-dasharray="6 4"/>`;(o.fits||[]).forEach(f=>{s+=`<polyline fill="none" stroke="${f.color}" stroke-width="1.6" stroke-dasharray="6 4" opacity=".85" points="${f.pts.map(p=>F.sx(p[0]).toFixed(1)+','+F.sy(p[1]).toFixed(1)).join(' ')}"/>`});series.forEach(se=>{const p=se.pts;if(!p.length)return;if(!o.noLine)s+=`<polyline fill="none" stroke="${se.color}" stroke-width="2.4" points="${p.map(q=>F.sx(q[0]).toFixed(1)+','+F.sy(q[1]).toFixed(1)).join(' ')}"/>`;p.forEach(q=>{if(q[2])s+=`<line x1="${F.sx(q[0])}" x2="${F.sx(q[0])}" y1="${F.sy(q[1]-q[2])}" y2="${F.sy(q[1]+q[2])}" stroke="${se.color}" opacity=".5"/>`;s+=`<circle cx="${F.sx(q[0]).toFixed(1)}" cy="${F.sy(q[1]).toFixed(1)}" r="3.8" fill="${o.noLine?se.color:'#fff'}" stroke="${se.color}" stroke-width="2"/>`})});return s+'</svg>'}
+function barSVG(cats,groups,M,SD,o){const w=680,h=370,single=groups.length===1,L=single?{svg:'',h:4}:legendL(groups,w,60,16),m={l:60,r:16,t:L.h+18,b:54};const V=[];M.forEach((r,c)=>r.forEach((v,g)=>{if(v!=null){const e=(SD[c]&&SD[c][g])||0;V.push(v+e,v-e)}}));if(!V.length)return '';if(o.ref!=null)V.push(o.ref);const yt=ticks(Math.min(0,...V),Math.max(0,...V));const F=frame(w,h,m,[0,1],[yt[0],yt.at(-1)],'',o.yl,null,yt);const cw=(w-m.l-m.r)/cats.length,bw=Math.min(52,cw*0.82/groups.length);let s=svgOpen(w,h)+F.s+L.svg;cats.forEach((c,ci)=>{const x0=m.l+ci*cw+(cw-bw*groups.length)/2;groups.forEach((g,gi)=>{const v=M[ci][gi];if(v==null)return;const x=x0+gi*bw,y1=F.sy(Math.max(0,v)),y2=F.sy(Math.min(0,v)),col=single?COLORS[ci%COLORS.length]:COLORS[gi%COLORS.length];s+=`<rect x="${(x+2).toFixed(1)}" y="${y1.toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${Math.max(1,y2-y1).toFixed(1)}" rx="3" fill="${col}"/>`;const e=SD[ci]&&SD[ci][gi];const cx=x+bw/2;if(e){s+=`<line x1="${cx}" x2="${cx}" y1="${F.sy(v-e)}" y2="${F.sy(v+e)}" stroke="#0f1b2d"/><line x1="${cx-5}" x2="${cx+5}" y1="${F.sy(v+e)}" y2="${F.sy(v+e)}" stroke="#0f1b2d"/><line x1="${cx-5}" x2="${cx+5}" y1="${F.sy(v-e)}" y2="${F.sy(v-e)}" stroke="#0f1b2d"/>`}if(bw>=24)s+=`<text x="${cx}" y="${F.sy(v>=0?v+(e||0):v-(e||0))+(v>=0?-5:13)}" font-size="10.5" text-anchor="middle" fill="#3a4a63">${fmtT(v)}</text>`});const lab=String(c);s+=`<text x="${m.l+ci*cw+cw/2}" y="${h-m.b+18}" font-size="${lab.length>8?10.5:12}" text-anchor="middle" fill="#0f1b2d">${esc(lab.length>14?lab.slice(0,13)+'…':lab)}</text>`});if(o.ref!=null)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${F.sy(o.ref)}" y2="${F.sy(o.ref)}" stroke="#e0485a" stroke-dasharray="6 4"/><text x="${w-m.r}" y="${F.sy(o.ref)-5}" font-size="11" text-anchor="end" fill="#e0485a">${esc(o.refLabel||'')}</text>`;return s+'</svg>'}
+/* =========================== 프로젝트 데이터 =========================== */
+function rowsFrom(t){return t.pts.cats?t.pts.cats.map(c=>({k:c,x:null})):t.pts.xs.map(x=>({k:String(x),x}))}
+function mkRow(r,G,T){return{k:r.k,x:r.x,date:'',aux:'',v:Array.from({length:G},()=>Array(T).fill('')),note:'',photo:''}}
+function newProject(t){return{plan:{title:t.title,q:t.q,hyp:t.hyp,iv:t.iv,dv:t.dv,unit:t.unit,cv:t.cv.join('\n'),motive:'',theory:'',mine:'',start:'',groups:[...t.groups],trials:t.trials,ptLabel:t.pts.label,ptUnit:t.pts.unit||'',steps:t.steps.join('\n'),mats:t.mats.join('\n')},matsDone:{},chk:{},refs:[],dupDiff:'',rows:rowsFrom(t).map(r=>mkRow(r,t.groups.length,t.trials)),base:t.base==='input'?'':(t.base??''),con:{interp:'',issues:'',verdict:'',why:'',concl:'',limit:'',next:'',value:''},meta:{name:'',nameEn:'',school:'',schoolEn:'',grade:SITE.grade,teacher:'',code:t.code,titleEn:t.en.title,kw:t.kw[0]?'':'',kwEn:'',summary:'',abstract:'',reg:''},step:1,created:Date.now()}}
+function fitData(P){const G=P.plan.groups.length;let T=Math.round(+P.plan.trials||1);T=Math.max(1,Math.min(40,T));P.plan.trials=T;P.rows.forEach(r=>{r.v=r.v||[];while(r.v.length<G)r.v.push([]);r.v.length=G;r.v=r.v.map(a=>{a=a||[];while(a.length<T)a.push('');a.length=T;return a})})}
+const T_=()=>byId[S.cur],P_=()=>S.p[S.cur];
+const isCat=t=>!!t.pts.cats;
+function cellVals(r,g){return (r.v[g]||[]).map(num).filter(v=>v!==null)}
+function filled(P){let f=0,a=0;P.rows.forEach(r=>r.v.forEach(g=>g.forEach(v=>{a++;if(num(v)!==null)f++})));return{f,a}}
+function progress(P){const s=stepDone(P);return Math.round(s.filter(Boolean).length/7*100)}
+function stepDone(P){const fd=filled(P);return[!!P.chk.s1,(P.refs.filter(r=>r.title).length>=3)&&!!P.chk.d1,fd.a>0&&fd.f/fd.a>=0.8,!!P.con.interp.trim(),!!(P.con.verdict&&P.con.concl.trim()),!!(P.meta.name.trim()&&P.meta.summary.trim()),!!P.chk.s7]}
+/* =========================== 상단: 디데이·일정 =========================== */
+function kstToday(){const n=new Date(Date.now()+9*3600e3);return new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()))}
+const D=(y,m,d)=>new Date(Date.UTC(y,m-1,d));
+function dd(dt){const n=Math.round((dt-kstToday())/864e5);return n>0?'D-'+n:n===0?'D-DAY':'D+'+(-n)}
+function renderTop(){const b=[['연구논문·발표자료 접수 마감',D(2026,12,22),'12.22(화) · 구글폼'],['관찰 마무리 권장',D(2026,12,15),'12.15(화)'],['본선 발표 (대전)',D(2027,1,9),'2027.1.9~1.10'],['결과 발표',D(2027,1,22),'2027.1.22']];$('#dday').innerHTML=b.map(x=>`<div class="box"><b>${x[0]}</b><div class="n">${dd(x[1])}</div><small>${x[2]}</small></div>`).join('');
+ const T=[[D(2026,12,3),D(2026,12,5),'12.3(목) ~ 12.5(토)','주제 고르기 · 계획 · 준비물',['아래 20개 중 1개 선택 → "자세히"에서 준비물·기간 확인','계획 탭에서 "나만의 변형" 1가지 정하기','준비물 구입(대부분 집에 있거나 1만원 이내)','선행연구 3편 이상 찾고 요약하기']],[D(2026,12,5),D(2026,12,15),'12.5(토) ~ 12.15(화)','실험·관찰 기록 (최대 10일)',['매일 같은 시각·같은 방법으로 측정','숫자는 "관찰 기록" 표에, 느낀 점·문제는 메모 칸에','사진은 매번 같은 위치에서(보고서 그림으로 사용)','실패한 것도 기록 → 질의응답 무기가 돼요']],[D(2026,12,16),D(2026,12,18),'12.16(수) ~ 12.18(금)','분석 · 결론',['자동 분석 탭에서 그래프·통계 확인','"내 해석"을 직접 쓰고 가설 채택 여부 결정','한계점·후속 연구 정리']],[D(2026,12,18),D(2026,12,21),'12.18(금) ~ 12.21(월)','보고서 · 초록 · 발표자료',['보고서 탭에서 요약·Abstract·참고문헌 완성 → PDF 저장','공식 논문양식(hwp/docx)에 옮겨 10쪽 이내로 정리','발표자료 10장(16:9, PDF) 만들기','등록폼 초록 800자 복사해 두기']],[D(2026,12,22),D(2026,12,22),'12.22(화)','접수 마감',['구글폼 접수 + 논문·발표자료 PDF 업로드(마감 후 수정 불가)','등록비 작품당 330,000원 입금(입금자명 규칙 확인)','파일명 규칙: 분과코드_대표학생명_논문 등']],[D(2027,1,9),D(2027,1,10),'2027.1.9 ~ 1.10','본선 (대전)',['발표 7분 + 질의응답','실험 사진·원자료 노트 지참']]];
+ const td=kstToday();$('#tl').innerHTML=T.map(e=>`<div class="ev ${td>e[1]?'past':(td>=e[0]&&td<=e[1])?'now':''}"><div class="d">${e[2]}</div><div><div class="t">${e[3]} ${td>=e[0]&&td<=e[1]?'<span class="pill" style="background:#fff3d6;color:#8a5a00">지금 단계</span>':''}</div><ul>${e[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}
+function renderCur(){const c=$('#curbar');if(!S.cur||!S.p[S.cur]){c.classList.remove('on');return}const t=T_(),P=P_(),pr=progress(P);c.classList.add('on');c.innerHTML=`<span class="code" style="background:${CATC[t.code[0]]}">${t.code}</span><b style="flex:1;min-width:200px">${esc(P.plan.title)}</b><div style="width:160px"><div class="bar"><i style="width:${pr}%"></i></div><small style="color:var(--mute)">진행률 ${pr}%</small></div><a class="btn teal sm" href="#work">이어서 하기 →</a>`}
+/* =========================== 주제 목록 =========================== */
+function renderTopics(){const c=$('#fCat').value,d=$('#fDiff').value,q=$('#fQ').value.trim();const L=TOPICS.filter(t=>(!c||t.code===c)&&(!d||t.diff==d)&&(!q||(t.title+t.q+CATN[t.code]+t.kw.join(' ')+t.mats.join(' ')).includes(q)));
+ $('#tGrid').innerHTML=L.map(t=>{const P=S.p[t.id];return `<article class="tc ${S.cur===t.id?'active':''}"><div class="tc-h"><span class="code" style="background:${CATC[t.code[0]]}">${t.code}</span><span class="cn">${CATN[t.code]}</span><span class="num">${t.id}</span></div><h3>${esc(t.title)}</h3><p class="q">${esc(t.q)}</p><div class="meta"><span>⏱ ${esc(t.days)}</span><span>💰 ${esc(t.cost)}</span><span class="st">${'★'.repeat(t.diff)}${'☆'.repeat(3-t.diff)}</span></div>${P?`<div class="mini"><i style="width:${progress(P)}%"></i></div>`:''}<div class="tc-f"><button class="btn ghost sm" onclick="openTopic('${t.id}')">자세히</button><button class="btn sm ${P?'teal':''}" onclick="startTopic('${t.id}')">${P?'이어서 하기':'이 주제로 시작'}</button></div></article>`}).join('')||'<p>조건에 맞는 주제가 없어요.</p>';$('#tCount').textContent=L.length}
+function openTopic(id){const t=byId[id];$('#mbox').innerHTML=`<button class="x" onclick="closeM()">×</button><div class="tc-h"><span class="code" style="background:${CATC[t.code[0]]}">${t.code}</span><span class="cn">${CATN[t.code]}</span><span class="num">${t.id}</span></div><h2 style="margin:8px 0 4px;font-size:21px">${esc(t.title)}</h2><p style="color:var(--mute);margin:0 0 6px;font-size:14px">${esc(t.en.title)}</p><dl class="dl"><dt>탐구 질문</dt><dd>${esc(t.q)}</dd><dt>가설(예시)</dt><dd>${esc(t.hyp)}</dd><dt>독립변인</dt><dd>${esc(t.iv)}</dd><dt>종속변인</dt><dd>${esc(t.dv)} (${esc(t.unit)})</dd><dt>통제변인</dt><dd>${t.cv.map(esc).join(' · ')}</dd><dt>실험 조건</dt><dd>${t.groups.map(esc).join(' / ')} — 각 ${t.trials}회 반복</dd><dt>측정 지점</dt><dd>${esc(t.pts.label)}: ${t.pts.cats?t.pts.cats.map(esc).join(', '):t.pts.xs.join(', ')+' '+esc(t.pts.unit)}</dd><dt>기간 · 비용</dt><dd>${esc(t.days)} · ${esc(t.cost)} · 난이도 ${'★'.repeat(t.diff)}</dd><dt>준비물</dt><dd>${t.mats.map(esc).join(' · ')}</dd><dt>이론 배경</dt><dd>${esc(t.theory)}</dd><dt>안전</dt><dd>${esc(t.safety)}</dd><dt>수상작 중복 확인</dt><dd>${esc(t.distinct)}</dd><dt>더 깊게</dt><dd>${esc(t.deeper)}</dd></dl><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost" onclick="closeM()">닫기</button><button class="btn teal" onclick="closeM();startTopic('${t.id}')">${S.p[id]?'이어서 하기':'이 주제로 시작'} →</button></div>`;$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+function startTopic(id){if(!S.p[id])S.p[id]=newProject(byId[id]);S.cur=id;save();renderAll();setTimeout(()=>$('#work').scrollIntoView({behavior:'smooth'}),60)}
+/* =========================== 작업 영역 =========================== */
+function renderWork(){const W=$('#work');if(!S.cur||!S.p[S.cur]){W.classList.remove('on');return}W.classList.add('on');const t=T_(),P=P_();fitData(P);const dn=stepDone(P),pr=progress(P);
+ $('#workIn').innerHTML=`<div class="sec-h"><div class="num">03 · MY RESEARCH</div></div><div class="whead"><h2><span class="code" style="background:${CATC[t.code[0]]};font-size:13px;vertical-align:middle">${t.code}</span> ${esc(P.plan.title)}</h2><div class="row"><button class="btn ghost sm" onclick="location.hash='';$('#topics').scrollIntoView()">주제 바꾸기</button><button class="btn ghost sm" onclick="backup()">💾 백업</button><label class="btn ghost sm" style="cursor:pointer">📂 복원<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label></div></div><div class="row" style="margin-bottom:12px"><div style="flex:1"><div class="bar"><i style="width:${pr}%"></i></div></div><b class="mono" style="font-size:13px">${pr}%</b></div><div class="steps">${STEPN.map((n,i)=>`<button class="${P.step===i+1?'on':''} ${dn[i]?'done':''}" onclick="goStep(${i+1})"><b>STEP ${i+1}</b>${n}</button>`).join('')}</div><div class="card" id="panel">${[s1,s2,s3,s4,s5,s6,s7][P.step-1](t,P)}</div><div class="row" style="margin-top:12px">${P.step>1?`<button class="btn ghost" onclick="goStep(${P.step-1})">← 이전 단계</button>`:''}<span class="spacer"></span>${P.step<7?`<button class="btn" onclick="goStep(${P.step+1})">다음 단계: ${STEPN[P.step]} →</button>`:''}</div>`;
+ if(P.step===6)setTimeout(drawDoc,0)}
+function goStep(n){P_().step=n;save();renderWork();renderCur();$('#work').scrollIntoView({behavior:'smooth'})}
+function getP(o,p){return p.split('.').reduce((a,k)=>a?.[k],o)}
+function setP(o,p,v){const k=p.split('.');let a=o;for(let i=0;i<k.length-1;i++)a=a[k[i]];a[k.at(-1)]=v}
+const I=(path,ph='',type='text')=>`<input type="${type}" data-b="${path}" value="${esc(getP(P_(),path))}" placeholder="${esc(ph)}">`;
+const TA=(path,ph='',h=80,max=0)=>`<textarea data-b="${path}" style="min-height:${h}px" placeholder="${esc(ph)}" ${max?`data-max="${max}"`:''}>${esc(getP(P_(),path))}</textarea>${max?`<div class="cnt" data-cnt="${path}"></div>`:''}`;
+/* ---------- STEP 1 계획 ---------- */
+function s1(t,P){const p=P.plan,pts=P.rows.map(r=>r.k).join(isCat(t)?'\n':', ');return `<h3 style="margin-top:0">STEP 1 · 연구 계획 세우기</h3><p style="color:var(--mute);margin-top:0">기본값이 채워져 있어요. <b>내 상황에 맞게 고치고, 내 말로 다시 쓰세요.</b> 바꾼 내용은 자동 저장돼요.</p>
+ <label class="f">연구 제목</label>${I('plan.title')}
+ <label class="f">탐구 질문</label>${TA('plan.q','',60)}
+ <label class="f">연구 동기 <small>— 내가 실제로 겪은 일·궁금했던 순간을 2~4문장으로 (보고서 서론에 들어가요)</small></label>${TA('plan.motive','예) '+t.why,90)}
+ <label class="f">⭐ 나만의 변형 <small>— 기본 주제에 내가 더한 것 (조건 추가, 측정 지표 추가, 우리 동네 적용 등)</small></label>${TA('plan.mine','예) '+t.deeper,60)}
+ <label class="f">가설 <small>— "~할수록 ~할 것이다" 형태, 이유와 함께</small></label>${TA('plan.hyp','',60)}
+ <div class="grid3"><div><label class="f">독립변인 <small>(내가 바꾸는 것)</small></label>${I('plan.iv')}</div><div><label class="f">종속변인 <small>(내가 재는 것)</small></label>${I('plan.dv')}</div><div><label class="f">측정 단위</label>${I('plan.unit')}</div></div>
+ <label class="f">통제변인 <small>(같게 유지할 것, 한 줄에 하나)</small></label>${TA('plan.cv','',90)}
+ <div class="note teal">⚙ 아래 3가지는 <b>기록 표의 모양</b>을 정해요. 바꾸면 표가 바로 바뀌고, 이미 적은 값은 같은 이름의 칸에 그대로 남아요.</div>
+ <div class="grid3"><div><label class="f">실험 조건 <small>(한 줄에 하나, 첫 줄 = 기준)</small></label><textarea data-struct="groups" style="min-height:130px">${esc(p.groups.join('\n'))}</textarea></div><div><label class="f">반복 횟수 <small>(조건마다, 최소 3 권장)</small></label><input type="number" min="1" max="40" data-struct="trials" value="${p.trials}"><label class="f">측정 지점 이름</label>${I('plan.ptLabel')}<label class="f">측정 지점 단위</label>${I('plan.ptUnit','예) 분, 일, cm')}</div><div><label class="f">측정 지점 목록 <small>${isCat(t)?'(한 줄에 하나)':'(숫자를 쉼표로)'}</small></label><textarea data-struct="pts" style="min-height:130px">${esc(pts)}</textarea></div></div>
+ <div class="grid2"><div><label class="f">실험 시작일</label>${I('plan.start','','date')}</div><div><label class="f">예상 기간</label><input type="text" value="${esc(t.days)}" disabled></div></div>
+ <h4 style="margin:22px 0 4px">🧰 준비물 체크</h4>${p.mats.split('\n').filter(Boolean).map((m,i)=>`<label class="chk ${P.matsDone[i]?'done':''}"><input type="checkbox" data-mat="${i}" ${P.matsDone[i]?'checked':''}><span>${esc(m)}</span></label>`).join('')}
+ <label class="f">준비물 목록 고치기 <small>(한 줄에 하나)</small></label>${TA('plan.mats','',80)}
+ <h4 style="margin:22px 0 4px">🧪 실험 과정</h4><label class="f">순서대로 한 줄에 하나 <small>— 보고서 "연구 방법"에 번호를 붙여 들어가요</small></label>${TA('plan.steps','',150)}
+ <div class="note red">⚠ 안전: ${esc(t.safety)}</div>
+ <div class="row" style="justify-content:flex-end"><button class="btn ${P.chk.s1?'teal':''}" onclick="P_().chk.s1=!P_().chk.s1;save();renderWork();renderCur()">${P.chk.s1?'✓ 계획 확정됨 (다시 누르면 해제)':'계획 확정하기 ✓'}</button></div>`}
+/* ---------- STEP 2 선행연구 ---------- */
+function s2(t,P){const kq=t.kw.map(k=>encodeURIComponent(k));const tq=encodeURIComponent(P.plan.title);const links=[['🔬','ScienceON (KISTI)','국내외 논문·보고서','https://scienceon.kisti.re.kr'],['🎓','Google Scholar',t.kw[2]||t.kw[0],'https://scholar.google.com/scholar?q='+(kq[2]||kq[0])],['📘','RISS',t.kw[0],'https://www.riss.kr/search/Search.do?query='+kq[0]],['📗','DBpia',t.kw[1]||t.kw[0],'https://www.dbpia.co.kr/search/topSearch?searchOption=all&query='+(kq[1]||kq[0])],['🏆','KSEF 기 수상작 목록','공개 보도된 수상작 비교','https://yalli2.github.io/ksef/#winners'],['🔎','구글: KSEF + 내 주제','같은 주제 수상 여부 검색','https://www.google.com/search?q=KSEF+'+kq[0]],['🔎','구글: 과학전람회·탐구대회 수상작','"'+t.kw[0]+'" 수상작 검색','https://www.google.com/search?q='+kq[0]+'+%EA%B3%BC%ED%95%99%EC%A0%84%EB%9E%8C%ED%9A%8C+OR+%ED%83%90%EA%B5%AC%EB%8C%80%ED%9A%8C+%EC%88%98%EC%83%81'],['🏛','국립중앙과학관','전국과학전람회 수상작 자료','https://www.science.go.kr']];
+ const D=[['d1','KSEF 기 수상작 목록과 비교했다 (주제·변인이 겹치지 않음)'],['d2','구글에서 "KSEF + 주제 키워드"로 검색해 같은 수상작이 없음을 확인했다'],['d3','과학전람회·탐구대회 등 다른 대회 수상작과도 비교하고 차이를 적었다']];
+ return `<h3 style="margin-top:0">STEP 2 · 선행연구 찾기 & 수상작 중복 확인</h3><div class="note blue"><b>이 주제의 확인 결과:</b> ${esc(t.distinct)}<br><small>※ KSEF는 수상작 원문을 공개하지 않아 언론·학교 보도로 공개된 수상작 기준이에요. 아래 체크리스트로 한 번 더 직접 확인하세요.</small></div>
+ <div class="rgrid">${links.map(l=>`<a class="res" href="${l[3]}" target="_blank" rel="noopener"><span class="e">${l[0]}</span><div><b>${l[1]}</b><small>${esc(l[2])}</small></div></a>`).join('')}</div>
+ <h4 style="margin:20px 0 4px">✅ 수상작 중복 확인 체크리스트</h4>${D.map(d=>`<label class="chk ${P.chk[d[0]]?'done':''}"><input type="checkbox" data-chk="${d[0]}" ${P.chk[d[0]]?'checked':''}><span>${d[1]}</span></label>`).join('')}
+ <label class="f">기존 연구와 내 연구의 차이 <small>— 보고서 "이론적 배경" 끝에 들어가요</small></label>${TA('dupDiff','예) 선행연구 [1]은 ○○를 바꿔 실험했지만, 본 연구는 △△를 바꾸고 □□를 함께 측정했다.',80)}
+ <h4 style="margin:22px 0 4px">📚 선행연구 정리표 <small style="font-weight:400;color:var(--mute)">— 최소 3편 (권장 10편). 실제로 읽은 자료만 적으세요. 참고문헌이 자동으로 만들어져요.</small></h4>
+ <div class="tw"><table><thead><tr><th>#</th><th>저자</th><th>연도</th><th>제목</th><th>출처(학술지·출판사·웹주소)</th><th>핵심 내용</th><th>내 연구와 다른 점</th><th></th></tr></thead><tbody>${P.refs.map((r,i)=>`<tr><td>${i+1}</td>${['au','yr','title','src','sum','diff'].map(k=>`<td><${k==='sum'||k==='diff'?'textarea style="min-width:180px;min-height:40px"':'input type="text" style="min-width:'+(k==='yr'?70:k==='title'?200:130)+'px"'} data-b="refs.${i}.${k}" ${k==='sum'||k==='diff'?'':'value="'+esc(r[k])+'"'}>${k==='sum'||k==='diff'?esc(r[k])+'</textarea>':''}</td>`).join('')}<td><button class="btn ghost sm" onclick="P_().refs.splice(${i},1);save();renderWork()">삭제</button></td></tr>`).join('')||'<tr><td colspan="8" style="color:var(--mute)">아직 없어요. 위 링크로 찾은 자료를 추가하세요.</td></tr>'}</tbody></table></div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" onclick="P_().refs.push({au:'',yr:'',title:'',src:'',sum:'',diff:''});save();renderWork()">+ 자료 추가</button><span style="font-size:13px;color:var(--mute)">검색어 추천: ${t.kw.map(esc).join(' · ')}</span></div>
+ <label class="f" style="margin-top:20px">이론적 배경 <small>— 기본 설명을 불러와 내 말로 고치고, 선행연구 내용을 [1], [2] 번호로 인용하세요</small></label>${TA('plan.theory','',150)}<button class="btn ghost sm" onclick="if(!P_().plan.theory.trim()||confirm('지금 쓴 내용을 기본 설명으로 바꿀까요?')){P_().plan.theory=T_().theory;save();renderWork()}">기본 설명 불러오기</button>`}
+/* ---------- STEP 3 기록 ---------- */
+function s3(t,P){const G=P.plan.groups,T=P.plan.trials,fd=filled(P),aux=t.aux;let dayInfo='';if(P.plan.start){const n=Math.floor((kstToday()-new Date(P.plan.start+'T00:00:00Z'))/864e5)+1;dayInfo=n>=1?`오늘은 실험 <b>${n}일째</b>예요.`:'아직 시작 전이에요.'}
+ return `<h3 style="margin-top:0">STEP 3 · 관찰 기록</h3><div class="row"><span>입력 ${fd.f} / ${fd.a}칸 (${fd.a?Math.round(fd.f/fd.a*100):0}%)</span><span class="spacer"></span><span>${dayInfo}</span></div><div class="bar" style="margin:6px 0 10px"><i style="width:${fd.a?fd.f/fd.a*100:0}%"></i></div>
+ <div class="note">✍ 숫자만 입력하세요(단위 ${esc(P.plan.unit)}). 빈칸은 분석에서 빠져요. 측정 즉시 적고, 이상한 값도 지우지 말고 메모에 이유를 쓰세요. 표가 넓으면 옆으로 밀어서 보세요.</div>
+ ${TOOLS[t.id]==='bright'?brightTool():''}${TOOLS[t.id]==='math'?`<div class="note blue">🧮 계산 문제지가 필요하면 <button class="btn sm" onclick="mathSheet()">2분 계산 문제지 만들기(인쇄)</button> — 누를 때마다 다른 문제가 나와요.</div>`:''}${TOOLS[t.id]==='vitc'?`<div class="note blue">🧪 표에는 "남은 비타민 C(%)"를 적어요. 0일 방울 수를 입력하면 계산기가 도와줘요: 0일 <input type="number" id="v0" style="width:90px;display:inline-block"> 방울, 그날 <input type="number" id="v1" style="width:90px;display:inline-block"> 방울 → <b id="vr">–</b>%</div>`:''}
+ <div class="tw"><table class="data"><thead><tr><th rowspan="2">${esc(P.plan.ptLabel)}${P.plan.ptUnit?` (${esc(P.plan.ptUnit)})`:''}</th><th rowspan="2">날짜</th>${G.map((g,gi)=>`<th class="g" colspan="${T}" style="border-bottom:3px solid ${COLORS[gi%COLORS.length]}">${esc(g)}</th>`).join('')}${aux?`<th rowspan="2">${esc(aux.name)} (${esc(aux.unit)})</th>`:''}<th rowspan="2">관찰 메모</th><th rowspan="2">사진</th><th rowspan="2"></th></tr><tr>${G.map(()=>Array.from({length:T},(_,i)=>`<th class="g">${T>1?(i+1)+'회':'값'}</th>`).join('')).join('')}</tr></thead><tbody>${P.rows.map((r,ri)=>`<tr><td><input class="k" data-rk="${ri}" value="${esc(r.k)}"></td><td><input type="date" data-b="rows.${ri}.date" value="${esc(r.date)}" style="min-width:130px"></td>${G.map((g,gi)=>Array.from({length:T},(_,ti)=>`<td><input inputmode="decimal" data-c="${ri},${gi},${ti}" value="${esc(r.v[gi][ti])}"></td>`).join('')).join('')}${aux?`<td><input inputmode="decimal" data-b="rows.${ri}.aux" value="${esc(r.aux)}"></td>`:''}<td><textarea data-b="rows.${ri}.note" placeholder="변화·문제·느낀 점">${esc(r.note)}</textarea></td><td>${r.photo?`<img class="thumb" src="${r.photo}" onclick="window.open().document.write('<img src=\\''+this.src+'\\' style=max-width:100%>')">`:''}<label class="fileb">${r.photo?'바꾸기':'📷 추가'}<input type="file" accept="image/*" data-photo="${ri}"></label>${r.photo?` <span class="fileb" onclick="P_().rows[${ri}].photo='';save();renderWork()">삭제</span>`:''}</td><td><button class="btn ghost sm" onclick="if(confirm('이 행을 지울까요?')){P_().rows.splice(${ri},1);save();renderWork()}">−</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" onclick="addRow()">+ 측정 지점(행) 추가</button><small style="color:var(--mute)">사진은 행마다 1장(자동 압축). 보고서에 최대 4장이 그림으로 들어가요.</small></div>
+ <label class="f" style="margin-top:18px">실험 중 생긴 문제와 해결 방법 <small>— 보고서와 질의응답에서 큰 힘이 돼요</small></label>${TA('con.issues','예) 3일째 컵 하나에 곰팡이가 생겨 그 컵은 분석에서 제외하고, 다음부터는 매일 물을 갈았다.',80)}`}
+function addRow(){const P=P_(),t=T_();let k=prompt(isCat(t)?'새 항목 이름':'새 측정 지점 값(숫자)','');if(k==null||!k.trim())return;k=k.trim();if(P.rows.some(r=>r.k===k)){toast('이미 있는 이름이에요');return}const r=mkRow({k,x:isCat(t)?null:num(k)},P.plan.groups.length,P.plan.trials);P.rows.push(r);if(!isCat(t))P.rows.sort((a,b)=>(num(a.x)??1e9)-(num(b.x)??1e9));save();renderWork()}
+function brightTool(){return `<div class="note blue">📸 <b>사진 밝기 측정기</b> — 사과 단면 사진을 올리면 <b>가운데 40% 영역</b>의 평균 밝기(0=검정, 255=흰색)를 계산해요. 결과를 표에 적으세요. <label class="btn sm" style="margin-left:6px;cursor:pointer">사진 선택<input type="file" accept="image/*" style="display:none" onchange="bright(this)"></label> <b id="brOut"></b></div>`}
+function bright(inp){const f=inp.files[0];if(!f)return;compress(f,600).then(({canvas:c})=>{const x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(Math.round(w*.3),Math.round(h*.3),Math.round(w*.4),Math.round(h*.4)).data;let s=0,rb=0,n=0;for(let i=0;i<d.length;i+=4){s+=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];rb+=d[i]-d[i+2];n++}$('#brOut').textContent=`밝기 ${fmt(s/n,1)} · 갈색도(R−B) ${fmt(rb/n,1)}`})}
+function mathSheet(){let h='<html><head><meta charset="utf-8"><title>2분 계산 문제지</title><style>body{font-family:sans-serif;padding:20px}table{border-collapse:collapse;width:100%}td{padding:7px 6px;font-size:16px;border-bottom:1px solid #ddd;width:20%}</style></head><body><h3>2분 계산 문제 (100문제) — 참여자: ____ 조건: ________</h3><table>';for(let r=0;r<20;r++){h+='<tr>';for(let c=0;c<5;c++){const a=10+Math.floor(Math.random()*90),b=10+Math.floor(Math.random()*90),op=Math.random()<.5?'+':'−',A=op==='−'?Math.max(a,b):a,B=op==='−'?Math.min(a,b):b;h+=`<td>${A} ${op} ${B} = ____</td>`}h+='</tr>'}h+='</table><p>정답 수: ____ / 100</p></body></html>';const w=window.open();w.document.write(h);w.document.close()}
+/* ---------- 분석 엔진 ---------- */
+function analyze(P,t){const G=P.plan.groups,u=P.plan.unit,xl=P.plan.ptLabel+(P.plan.ptUnit?` (${P.plan.ptUnit})`:''),yl=(P.plan.dv.split(/[(=]/)[0].trim().slice(0,22))+` (${u})`;const fd=filled(P);const A={n:fd.f,svgs:[],tables:[],sent:[],method:'',xl,yl};
+ const MT={trend:'각 조건에서 측정 지점별 평균과 표준편차를 구하고, 모든 측정값으로 선형 회귀분석을 하여 변화율(기울기)과 결정계수(R²)를 계산하였다.',exp:'측정 지점별 평균에서 기준값을 뺀 값의 자연로그 ln(y−y∞)를 시간에 대해 선형 회귀하여 지수 감쇠 상수 k와 결정계수 R²를 구하고, 반감기 t½ = ln2/k 를 계산하였다.',final:'조건별 평균, 표준편차, 최솟값, 최댓값을 구하고 기준 조건과의 차이를 백분율로 나타냈으며, Welch t-검정(유의수준 0.05)으로 기준 조건과의 차이가 우연인지 확인하였다.',cat:'항목별·조건별 평균과 표준편차를 구해 비교하고, 기준 조건 대비 변화율을 계산하였다.',count:'조건별 선택 비율(%)을 구하고, 무작위(모든 선택이 같은 확률)라는 가정과의 차이를 카이제곱 적합도 검정(유의수준 0.05)으로 확인하였다.',corr:'보조 측정값과 종속변인 사이의 피어슨 상관계수(r)와 선형 회귀식을 구하고, 측정 지점별 변화를 함께 비교하였다.'};A.method=MT[t.ana];
+ if(!fd.f){A.empty=true;return A}
+ const mode=t.ana;
+ if(mode==='trend'||mode==='exp'||mode==='corr'){const rows=P.rows.filter(r=>num(r.x??r.k)!==null).map(r=>({...r,X:num(r.x??r.k)}));
+  const ser=G.map((g,gi)=>({name:g,color:COLORS[gi%COLORS.length],pts:rows.map(r=>{const v=cellVals(r,gi);return v.length?[r.X,mean(v),sd(v)]:null}).filter(Boolean)}));
+  const st=G.map((g,gi)=>{const X=[],Y=[];rows.forEach(r=>cellVals(r,gi).forEach(v=>{X.push(r.X);Y.push(v)}));const s=ser[gi].pts;return{g,lr:linreg(X,Y),first:s[0],last:s.at(-1),max:s.length?Math.max(...s.map(p=>p[1])):null,min:s.length?Math.min(...s.map(p=>p[1])):null,N:X.length}});
+  if(mode==='exp'){let base=num(P.base);if(base===null&&t.base!=='input')base=0;A.needBase=base===null;const fits=[];const ex=G.map((g,gi)=>{if(base===null)return null;const pts=ser[gi].pts.filter(p=>p[1]-base>0);if(pts.length<3)return null;const lr=linreg(pts.map(p=>p[0]),pts.map(p=>Math.log(p[1]-base)));if(!lr)return null;const k=-lr.b,x0=pts[0][0],x1=pts.at(-1)[0];fits.push({color:COLORS[gi%COLORS.length],pts:Array.from({length:30},(_,i)=>{const x=x0+(x1-x0)*i/29;return[x,base+Math.exp(lr.a+lr.b*x)]})});return{k,r2:lr.r2,half:k>0?Math.log(2)/k:null,y0:base+Math.exp(lr.a)}});
+   A.svgs.push({svg:lineSVG(ser,{xl,yl,fits}),cap:`조건별 ${P.plan.dv.split(/[(=]/)[0].trim()} 변화 (점: 평균, 세로선: 표준편차, 점선: 지수 모델)`});
+   A.tables.push({cap:'조건별 지수 감쇠 모델 분석 결과',h:['조건','처음 평균','마지막 평균',`감쇠 상수 k (1/${P.plan.ptUnit||'단위시간'})`,'R²',`반감기 t½ (${P.plan.ptUnit||''})`],r:G.map((g,gi)=>[g,fmt(st[gi].first?.[1]),fmt(st[gi].last?.[1]),ex[gi]?fmt(ex[gi].k,4):'–',ex[gi]?ex[gi].r2.toFixed(3):'–',ex[gi]?.half?fmt(ex[gi].half,1):'–'])});
+   const ok=ex.map((e,i)=>e?{...e,g:G[i]}:null).filter(Boolean);if(ok.length){const lo=ok.reduce((a,b)=>a.k<b.k?a:b),hi=ok.reduce((a,b)=>a.k>b.k?a:b);A.sent.push(`감쇠 상수 k가 가장 작은(가장 천천히 변한) 조건은 "${lo.g}"(k = ${fmt(lo.k,4)})이고, 가장 큰(가장 빨리 변한) 조건은 "${hi.g}"(k = ${fmt(hi.k,4)})이다.`);if(lo.k>0)A.sent.push(`"${hi.g}"의 k는 "${lo.g}"의 약 ${fmt(hi.k/lo.k,2)}배이다.`);const good=ok.filter(e=>e.r2>=0.95).length;A.sent.push(`${ok.length}개 조건 중 ${good}개 조건에서 R² ≥ 0.95로, 측정값이 지수 감쇠 모델을 ${good===ok.length?'매우 잘':good?'대체로':'잘'} ${good?'따랐다':'따르지 않았다(다른 요인을 검토해야 한다)'}.`)}
+   A.ex=ex}
+  else if(mode==='corr'){const sc=G.map((g,gi)=>({name:g,color:COLORS[gi%COLORS.length],pts:rows.map(r=>{const a=num(r.aux),v=cellVals(r,gi);return a!==null&&v.length?[a,mean(v)]:null}).filter(Boolean)}));const all=sc.flatMap(s=>s.pts);const lr=all.length>=3?linreg(all.map(p=>p[0]),all.map(p=>p[1])):null;const fits=[];if(lr){const xs=all.map(p=>p[0]),a=Math.min(...xs),b=Math.max(...xs);fits.push({color:'#e0485a',pts:[[a,lr.a+lr.b*a],[b,lr.a+lr.b*b]]})}
+   A.svgs.push({svg:lineSVG(ser,{xl,yl}),cap:`${P.plan.ptLabel}에 따른 조건별 변화`});
+   if(all.length)A.svgs.push({svg:lineSVG(sc,{xl:`${t.aux.name} (${t.aux.unit})`,yl,fits,noLine:true}),cap:`${t.aux.name}와(과) ${P.plan.dv.split(/[(=]/)[0].trim()}의 관계 (빨간 점선: 회귀직선)`});
+   const per=G.map((g,gi)=>{const p=sc[gi].pts;const l=p.length>=3?linreg(p.map(q=>q[0]),p.map(q=>q[1])):null;return[g,p.length,l?fmt(l.r,3):'–',l?fmt(l.b,3):'–',fmt(mean(p.map(q=>q[1])))]});if(lr)per.push(['전체',all.length,fmt(lr.r,3),fmt(lr.b,3),fmt(mean(all.map(q=>q[1])))]);A.tables.push({cap:`${t.aux.name}와(과)의 상관 분석`,h:['조건','자료 수','상관계수 r','기울기',`평균 (${u})`],r:per});
+   if(lr){const R=Math.abs(lr.r),str=R>=0.7?'강한':R>=0.4?'보통의':R>=0.2?'약한':'거의 없는';A.sent.push(`${t.aux.name}와(과) ${P.plan.dv.split(/[(=]/)[0].trim()} 사이의 상관계수는 r = ${fmt(lr.r,3)}로, ${str} ${lr.r>=0?'양(+)의':'음(−)의'} 상관관계가 나타났다.`);A.sent.push(`회귀식: y = ${fmt(lr.b,3)}x ${lr.a>=0?'+':'−'} ${fmt(Math.abs(lr.a),3)} (${t.aux.name} 1${t.aux.unit} 증가당 약 ${fmt(lr.b,3)} ${u} 변화)`)}
+   const gm=G.map((g,gi)=>({g,m:mean(rows.flatMap(r=>cellVals(r,gi)))})).filter(x=>x.m!=null);const mx=gm.length>1?gm.reduce((a,b)=>b.m>a.m?b:a):null;if(mx)A.sent.push(`조건 중 평균값이 가장 큰 것은 "${mx.g}"(${fmt(mx.m)} ${u})이다.`)}
+  else{A.svgs.push({svg:lineSVG(ser,{xl,yl}),cap:`${P.plan.ptLabel}에 따른 조건별 ${P.plan.dv.split(/[(=]/)[0].trim()} 변화 (점: 평균, 세로선: 표준편차)`});
+   A.tables.push({cap:'조건별 변화 분석 결과',h:['조건','처음 평균','마지막 평균','변화량',`변화율(기울기, ${u}/${P.plan.ptUnit||'단위'})`,'R²','최댓값'],r:st.map(s=>[s.g,fmt(s.first?.[1]),fmt(s.last?.[1]),s.first&&s.last?fmt(s.last[1]-s.first[1]):'–',s.lr?fmt(s.lr.b,3):'–',s.lr?s.lr.r2.toFixed(3):'–',fmt(s.max)])});
+   const ok=st.filter(s=>s.lr);if(ok.length){const hi=ok.reduce((a,b)=>b.lr.b>a.lr.b?b:a),lo=ok.reduce((a,b)=>b.lr.b<a.lr.b?b:a);A.sent.push(`변화율(기울기)이 가장 큰 조건은 "${hi.g}"(${fmt(hi.lr.b,3)} ${u}/${P.plan.ptUnit||'단위'})이고, 가장 작은 조건은 "${lo.g}"(${fmt(lo.lr.b,3)})이다.`);const ch=ok.filter(s=>s.first&&s.last).map(s=>({g:s.g,d:s.last[1]-s.first[1]}));if(ch.length>1){const a=ch.reduce((x,y)=>Math.abs(y.d)>Math.abs(x.d)?y:x),b=ch.reduce((x,y)=>Math.abs(y.d)<Math.abs(x.d)?y:x);A.sent.push(`처음과 마지막 측정 사이 변화량은 "${a.g}"가 ${fmt(a.d)} ${u}로 가장 컸고, "${b.g}"가 ${fmt(b.d)} ${u}로 가장 작았다.`)}const lin=ok.filter(s=>s.lr.r2>=0.9).length;A.sent.push(`${ok.length}개 조건 중 ${lin}개 조건에서 R² ≥ 0.9로 시간(측정 지점)에 따라 거의 일정한 비율로 변했다.`)}}
+  if(t.aux&&mode!=='corr'){const av=P.rows.map(r=>num(r.aux)).filter(v=>v!==null);if(av.length)A.sent.push(`보조 측정값(${t.aux.name})은 평균 ${fmt(mean(av))} ${t.aux.unit} (범위 ${fmt(Math.min(...av))}~${fmt(Math.max(...av))})이었다.`)}
+  A.st=st}
+ else if(mode==='final'||mode==='cat'){const cats=P.rows.map(r=>r.k),M=P.rows.map(r=>G.map((g,gi)=>{const v=cellVals(r,gi);return v.length?mean(v):null})),SD=P.rows.map(r=>G.map((g,gi)=>sd(cellVals(r,gi))));
+  if(mode==='final'&&cats.length===1){const r=P.rows[0];A.svgs.push({svg:barSVG(G,[cats[0]],G.map((g,gi)=>[M[0][gi]]),G.map((g,gi)=>[SD[0][gi]]),{yl}),cap:`조건별 ${P.plan.dv.split(/[(=]/)[0].trim()} 평균 (막대 위 선: 표준편차)`});const base=cellVals(r,0);
+   A.tables.push({cap:'조건별 측정 결과 요약',h:['조건','n','평균','표준편차','최솟값','최댓값',`기준("${G[0]}") 대비`,'t-검정 p값'],r:G.map((g,gi)=>{const v=cellVals(r,gi),m=mean(v),bm=mean(base),w=gi?welch(v,base):null;return[g,v.length,fmt(m),fmt(sd(v)),v.length?fmt(Math.min(...v)):'–',v.length?fmt(Math.max(...v)):'–',gi&&bm?((m-bm)/Math.abs(bm)*100>=0?'+':'')+fmt((m-bm)/Math.abs(bm)*100,1)+'%':'기준',gi?pfmt(w?.p):'–']})});
+   const ms=G.map((g,gi)=>({g,m:mean(cellVals(r,gi)),v:cellVals(r,gi)})).filter(x=>x.m!=null);if(ms.length>1){const hi=ms.reduce((a,b)=>b.m>a.m?b:a),lo=ms.reduce((a,b)=>b.m<a.m?b:a);A.sent.push(`평균이 가장 큰 조건은 "${hi.g}"(${fmt(hi.m)} ${u}), 가장 작은 조건은 "${lo.g}"(${fmt(lo.m)} ${u})로 ${lo.m?'약 '+fmt(hi.m/lo.m,2)+'배':fmt(hi.m-lo.m)+' '+u} 차이가 났다.`);const w=welch(hi.v,lo.v);if(w)A.sent.push(`두 조건의 차이에 대한 Welch t-검정 결과 p = ${pfmt(w.p)}로, ${w.p<0.05?'통계적으로 의미 있는 차이(유의수준 0.05)라고 볼 수 있다.':'우연에 의한 차이일 가능성을 배제하기 어렵다(반복 횟수를 늘리면 더 확실해진다).'}`);const cvs=ms.filter(x=>x.v.length>1).map(x=>({g:x.g,cv:sd(x.v)/Math.abs(x.m)*100}));if(cvs.length){const c=cvs.reduce((a,b)=>b.cv>a.cv?b:a);A.sent.push(`측정값의 흩어짐(변동계수)이 가장 큰 조건은 "${c.g}"(${fmt(c.cv,1)}%)이며, 이 조건의 측정 방법을 한계점에서 검토할 필요가 있다.`)}}
+   if(t.id==='H13'){const wv=cellVals(r,0),gv=cellVals(r,1);if(wv.length&&gv.length>1){const EG=mean(gv),EG2=mean(gv.map(x=>x*x));A.special=`<b>검사 역설 계산</b>: 배차 간격 평균 E[G] = ${fmt(EG)}분 → 단순 예측 E[G]/2 = <b>${fmt(EG/2)}분</b> · 역설 공식 E[G²]/(2E[G]) = <b>${fmt(EG2/(2*EG))}분</b> · 실측 평균 대기 = <b>${fmt(mean(wv))}분</b> (간격 변동계수 CV = ${fmt(sd(gv)/EG,2)})`;A.sent.push(`배차 간격 평균의 절반(${fmt(EG/2)}분)보다 실측 대기 시간(${fmt(mean(wv))}분)이 ${mean(wv)>EG/2?'길었으며':'짧았으며'}, 검사 역설 공식 값(${fmt(EG2/(2*EG))}분)과의 차이는 ${fmt(Math.abs(mean(wv)-EG2/(2*EG)))}분이었다.`)}}}
+  else{const mu=t.id==='M20';A.svgs.push({svg:barSVG(cats,G,M,SD,{yl}),cap:`${P.plan.ptLabel}별·조건별 ${P.plan.dv.split(/[(=]/)[0].trim()} 평균${P.plan.trials>1?' (선: 표준편차)':''}`});
+   A.tables.push({cap:'항목별·조건별 평균'+(P.plan.trials>1?' (± 표준편차)':''),h:[P.plan.ptLabel,...G],r:cats.map((c,ci)=>[c,...G.map((g,gi)=>M[ci][gi]==null?'–':fmt(M[ci][gi])+(SD[ci][gi]!=null?' ± '+fmt(SD[ci][gi]):''))])});
+   if(mu)A.tables.push({cap:'최대 정지 마찰 계수 μ = tan(미끄러진 각도)',h:[P.plan.ptLabel,...G],r:cats.map((c,ci)=>[c,...G.map((g,gi)=>M[ci][gi]==null?'–':fmt(Math.tan(M[ci][gi]*Math.PI/180),3))])});
+   if(G.length===2){const tot=[0,1].map(gi=>M.reduce((s,r)=>s+(r[gi]||0),0));A.tables.push({cap:`"${G[0]}" 대비 "${G[1]}" 변화율`,h:[P.plan.ptLabel,G[0],G[1],'변화율'],r:[...cats.map((c,ci)=>[c,fmt(M[ci][0]),fmt(M[ci][1]),M[ci][0]?((M[ci][1]-M[ci][0])/M[ci][0]*100>=0?'+':'')+fmt((M[ci][1]-M[ci][0])/M[ci][0]*100,1)+'%':'–']),['합계',fmt(tot[0]),fmt(tot[1]),tot[0]?((tot[1]-tot[0])/tot[0]*100>=0?'+':'')+fmt((tot[1]-tot[0])/tot[0]*100,1)+'%':'–']]});if(tot[0])A.sent.push(`전체 합계는 "${G[0]}" ${fmt(tot[0])} ${u}에서 "${G[1]}" ${fmt(tot[1])} ${u}로 ${fmt(Math.abs((tot[1]-tot[0])/tot[0]*100),1)}% ${tot[1]<tot[0]?'감소':'증가'}하였다.`);const ch=cats.map((c,ci)=>({c,d:M[ci][0]&&M[ci][1]!=null?(M[ci][1]-M[ci][0])/M[ci][0]*100:null})).filter(x=>x.d!=null);if(ch.length){const a=ch.reduce((x,y)=>y.d<x.d?y:x);A.sent.push(`가장 많이 ${a.d<0?'줄어든':'변한'} 항목은 "${a.c}"(${fmt(a.d,1)}%)이다.`)}}
+   else{cats.forEach((c,ci)=>{const ms=G.map((g,gi)=>({g,m:M[ci][gi]})).filter(x=>x.m!=null);if(ms.length>1){const hi=ms.reduce((a,b)=>b.m>a.m?b:a),lo=ms.reduce((a,b)=>b.m<a.m?b:a);A.sent.push(`"${c}"에서는 "${hi.g}"가 ${fmt(hi.m)} ${u}로 가장 크고 "${lo.g}"가 ${fmt(lo.m)} ${u}로 가장 작았다.`)}});const gm=G.map((g,gi)=>({g,m:mean(M.map(r=>r[gi]).filter(v=>v!=null))})).filter(x=>x.m!=null);if(gm.length>1){const hi=gm.reduce((a,b)=>b.m>a.m?b:a);A.sent.push(`모든 ${P.plan.ptLabel}을(를) 평균하면 "${hi.g}"가 ${fmt(hi.m)} ${u}로 가장 컸다.`)}}}}
+ else if(mode==='count'){const cats=P.rows.map(r=>r.k),C=P.rows.map(r=>G.map((g,gi)=>{const v=cellVals(r,gi);return v.reduce((s,x)=>s+x,0)}));const tot=G.map((g,gi)=>C.reduce((s,r)=>s+r[gi],0));const pct=C.map(r=>r.map((v,gi)=>tot[gi]?v/tot[gi]*100:null));const E=100/cats.length;
+  A.svgs.push({svg:barSVG(cats,G,pct,pct.map(r=>r.map(()=>null)),{yl:'비율 (%)',ref:E,refLabel:`무작위 기대 ${fmt(E,1)}%`}),cap:`조건별 선택 비율 (빨간 점선: 무작위일 때 기대 비율)`});
+  const chi=G.map((g,gi)=>{if(!tot[gi])return null;const e=tot[gi]/cats.length;const x=C.reduce((s,r)=>s+(r[gi]-e)**2/e,0);return{x,p:chiP(x,cats.length-1)}});
+  A.tables.push({cap:'조건별 선택 횟수와 비율, 카이제곱 적합도 검정',h:['조건','전체 횟수',...cats.map(c=>c+' (%)'),'χ²','p값'],r:G.map((g,gi)=>[g,tot[gi],...cats.map((c,ci)=>`${C[ci][gi]} (${fmt(pct[ci][gi],1)})`),chi[gi]?fmt(chi[gi].x,2):'–',chi[gi]?pfmt(chi[gi].p):'–'])});
+  G.forEach((g,gi)=>{if(!tot[gi])return;const top=cats.map((c,ci)=>({c,p:pct[ci][gi]})).reduce((a,b)=>b.p>a.p?b:a);A.sent.push(`"${g}" 다음 판에서는 "${top.c}"가 ${fmt(top.p,1)}%로 가장 많았다(무작위 기대 ${fmt(E,1)}%, χ² = ${fmt(chi[gi].x,2)}, p = ${pfmt(chi[gi].p)} → ${chi[gi].p<0.05?'무작위와 의미 있게 다름':'무작위와 다르다고 하기 어려움'}).`)});A.sent.push(`분석에 사용한 전체 사례는 ${tot.reduce((a,b)=>a+b,0)}회이다.`)}
+ if(t.id==='H12'&&A.st){const s=A.st[0];if(s.lr){const pred=s.lr.a+s.lr.b*22,lat=90-23.44-pred;A.special=`<b>동지 예측·위도 추정</b>: 내 측정값 추세선으로 예측한 12월 22일 남중고도 = <b>${fmt(pred,2)}°</b> → 위도 ≈ 90° − 23.44° − ${fmt(pred,2)}° = <b>${fmt(lat,2)}°N</b> (실제 위도와 비교해 오차를 적으세요)`;A.sent.push(`측정값의 추세선으로 예측한 동지(12월 22일) 남중고도는 ${fmt(pred,2)}°이며, 이로부터 추정한 관측 지점의 위도는 약 ${fmt(lat,2)}°N이다.`)}}
+ if(t.id==='M11'&&A.st&&A.st.length>1){const r=P.rows.map(r=>{const a=cellVals(r,0)[0],b=cellVals(r,1)[0];return a!=null&&b!=null?Math.abs(a-b):null}).filter(v=>v!=null);if(r.length)A.sent.push(`내 관측 추정값과 천문연구원 자료의 차이는 평균 ${fmt(mean(r),1)}%p(최대 ${fmt(Math.max(...r),1)}%p)였다.`)}
+ return A}
+function tableHTML(tb,cls='st'){return `<table class="${cls}"><thead><tr>${tb.h.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.r.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function rawTables(P,t){const G=P.plan.groups;return{cap:'원자료 (모든 측정값)',h:[P.plan.ptLabel,...G.map(g=>g),...(t.aux?[t.aux.name]:[])],r:P.rows.map(r=>[r.k+(P.plan.ptUnit?' '+P.plan.ptUnit:''),...G.map((g,gi)=>r.v[gi].filter(v=>v!=='').join(', ')||'–'),...(t.aux?[r.aux||'–']:[])])}}
+/* ---------- STEP 4 분석 ---------- */
+function s4(t,P){const A=analyze(P,t);if(A.empty)return `<h3 style="margin-top:0">STEP 4 · 자동 분석</h3><div class="note">아직 입력된 측정값이 없어요. STEP 3에서 값을 입력하면 그래프·통계가 자동으로 만들어져요.</div>`;
+ const Q={trend:['어느 조건이 가장 빨리/느리게 변했나요? 왜 그렇다고 생각하나요?','변화가 일정했나요, 처음에만 빨랐나요? (그래프 모양)','가설과 같은 결과인가요? 다르다면 이유는?'],exp:['k가 가장 작은 조건이 왜 가장 천천히 변했을까요?','R²가 낮은 조건이 있다면 원인은 무엇일까요?','모델(점선)과 실제 점이 어긋나는 구간은 어디인가요?'],final:['가장 높은/낮은 조건의 차이를 원리로 설명해 보세요.','p값이 0.05보다 크다면 무엇을 개선해야 할까요?','표준편차가 큰 조건은 왜 측정값이 흩어졌을까요?'],cat:['항목(바닥·주파수·종류)에 따라 순위가 바뀌나요?','가장 큰 차이가 난 항목은 어디이고 왜일까요?','실생활에 어떻게 적용할 수 있나요?'],count:['무작위(점선)와 가장 다른 선택은 무엇인가요?','사람들이 왜 그렇게 선택했을까요?','표본 수가 충분했나요?'],corr:['상관계수 r의 크기와 부호가 무엇을 뜻하나요?','상관관계가 곧 원인-결과일까요? 다른 요인은?','예외적인 점(이상값)이 있었나요?']};
+ return `<h3 style="margin-top:0">STEP 4 · 자동 분석</h3><p style="color:var(--mute);margin-top:0">분석 방법: ${esc(A.method)}</p>
+ ${t.ana==='exp'&&t.base==='input'?`<div class="note blue"><label class="f" style="margin-top:0">주변(방) 온도 Tₐ 입력 <small>— 지수 모델 계산에 필요해요 (°C)</small></label><input type="number" step="0.1" data-b="base" data-re="1" value="${esc(P.base)}" style="max-width:160px"></div>`:''}
+ ${A.needBase?'<div class="note red">주변 온도를 입력하면 k가 계산돼요.</div>':''}
+ ${A.svgs.map((s,i)=>`<div class="chart">${s.svg}<div style="font-size:13px;color:var(--mute)">그림 ${i+1}. ${esc(s.cap)}</div></div>`).join('')}
+ ${A.tables.map((tb,i)=>`<div style="margin:10px 0"><b style="font-size:14px">표 ${i+1}. ${esc(tb.cap)}</b><div class="tw">${tableHTML(tb)}</div></div>`).join('')}
+ ${A.special?`<div class="note teal">${A.special}</div>`:''}
+ <div class="auto"><b>🤖 데이터가 말해주는 사실 (자동 문장)</b><ul>${A.sent.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><small style="color:var(--mute)">이 문장들은 보고서 "연구 결과"에 들어가요. 숫자 사실만 정리한 것이니, 아래에 <b>왜 그런지</b>를 직접 쓰세요.</small></div>
+ <label class="f">내 해석 <small>— 생각해 볼 질문: ${Q[t.ana].map(esc).join(' / ')}</small></label>${TA('con.interp','결과를 이론(원리)과 연결해 내 말로 설명하세요.',140)}`}
+/* ---------- STEP 5 결론 ---------- */
+function s5(t,P){const c=P.con;const LIM=['반복 횟수가 적어 우연의 영향을 완전히 배제하기 어렵다','측정 도구의 정밀도(최소 눈금) 한계','통제변인(온도·조명 등)을 완벽히 같게 유지하지 못했다','측정 기간이 짧아 장기적 변화는 확인하지 못했다','참여자(표본) 수가 적다'];
+ return `<h3 style="margin-top:0">STEP 5 · 결론 쓰기</h3><div class="note blue"><b>나의 가설:</b> ${esc(P.plan.hyp)}</div>
+ <label class="f">가설 검증 결과</label><div class="row">${['채택','부분 채택','기각'].map(v=>`<label class="chk" style="border:none"><input type="radio" name="vd" data-b="con.verdict" value="${v}" ${c.verdict===v?'checked':''}><span>${v}</span></label>`).join('')}</div>
+ <label class="f">근거 <small>— 어떤 숫자·그래프 때문에 그렇게 판단했나요?</small></label>${TA('con.why','예) 그림 1에서 ○○ 조건의 기울기가 가장 컸고(…), t-검정 p = …',80)}
+ <label class="f">결론 <small>— 탐구 질문에 대한 답을 2~4문장으로</small></label>${TA('con.concl','',100)}
+ <label class="f">한계점과 개선 방안 <small>— 클릭하면 예시가 추가돼요</small></label><div class="row" style="margin-bottom:6px">${LIM.map(l=>`<button class="btn ghost sm" onclick="addTxt('con.limit','${l}')">+ ${l.slice(0,14)}…</button>`).join('')}</div>${TA('con.limit','',90)}
+ <label class="f">후속 연구 <small>— 다음에 해 보고 싶은 실험</small></label>${TA('con.next','예) '+t.deeper,70)}
+ <label class="f">연구의 의의 <small>— 이 결과가 생활·사회에 어떤 도움이 되나요? (심사 기준 "영향력")</small></label>${TA('con.value','',70)}`}
+function addTxt(path,s){const P=P_(),v=getP(P,path);setP(P,path,(v?v.trim()+'\n':'')+'- '+s+'. 개선: ');save();renderWork()}
+/* ---------- STEP 6 보고서 ---------- */
+function s6(t,P){const m=P.meta;return `<h3 style="margin-top:0">STEP 6 · KSEF 논문 양식 보고서</h3><p style="color:var(--mute);margin-top:0">공식 「KSEF National 논문양식」 순서(제목·저자·요약·Abstract·Key Words·본문·참고문헌)를 따라요. 노란 칸은 아직 비어 있는 부분이에요.</p>
+ <div class="grid3"><div><label class="f">학생 이름 <small>(공동이면 쉼표)</small></label>${I('meta.name','홍길동')}</div><div><label class="f">영문 이름</label>${I('meta.nameEn','Gil-Dong Hong')}</div><div><label class="f">분과 코드</label><select data-b="meta.code">${Object.keys(CATN).map(k=>`<option value="${k}" ${m.code===k?'selected':''}>${k} ${CATN[k]}</option>`).join('')}</select></div><div><label class="f">학교</label>${I('meta.school','○○중학교')}</div><div><label class="f">영문 학교명</label>${I('meta.schoolEn','○○ Middle School')}</div><div><label class="f">학년 · 지도교사</label><div class="row" style="flex-wrap:nowrap">${I('meta.grade')}${I('meta.teacher','지도교사(선택)')}</div></div></div>
+ <label class="f">영문 제목</label>${I('meta.titleEn')}
+ <div class="grid2"><div><label class="f">키워드(국문, 5개 이내, 쉼표)</label>${I('meta.kw','예) '+t.kw[0])}</div><div><label class="f">Key Words (영문, 5개 이내, 알파벳 순으로 자동 정렬)</label>${I('meta.kwEn','e.g. '+(t.kw[2]||t.kw[0]))}</div></div>
+ <label class="f">국문 요약 <small>(500자 이내 · 공식 양식)</small> <button class="btn ghost sm" onclick="autoSum()">자동 조립</button></label>${TA('meta.summary','',150,500)}
+ <label class="f">Abstract <small>(200단어 이내 · [대괄호] 부분을 직접 영어로 채우세요)</small> <button class="btn ghost sm" onclick="autoAbs()">초안 만들기</button></label>${TA('meta.abstract','',150,-200)}
+ <label class="f">등록폼 초록 <small>(국문 800자 내외, 그림·표 불가 · 접수 구글폼에 붙여넣기)</small> <button class="btn ghost sm" onclick="autoReg()">자동 조립</button> <button class="btn ghost sm" onclick="copyTxt(P_().meta.reg)">복사</button></label>${TA('meta.reg','',170,800)}
+ <div class="row" style="margin:18px 0 10px"><button class="btn teal" onclick="printDoc()">🖨 PDF로 저장(인쇄)</button><button class="btn" onclick="exportWord()">📄 Word(.doc) 다운로드</button><button class="btn ghost" onclick="drawDoc()">↻ 미리보기 새로고침</button><small style="color:var(--mute)">인쇄 창에서 "대상: PDF로 저장" 선택 · 머리글/바닥글 끄기</small></div>
+ <div class="docwrap"><div id="doc"></div></div>`}
+const todo=s=>`<span class="todo">[${s}]</span>`;
+function shortTxt(s,n){s=(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s}
+function periodTxt(P,t){if(P.plan.start){const ds=P.rows.map(r=>r.date).filter(Boolean).sort();return ds.length?`${ds[0].replace(/-/g,'.')}~${ds.at(-1).replace(/-/g,'.')}`:`${P.plan.start.replace(/-/g,'.')}부터 ${t.days}`}return t.days}
+function autoSum(){const P=P_(),t=T_(),A=analyze(P,t),p=P.plan;const s=`${shortTxt(p.motive||t.why,110)} 이에 본 연구에서는 ${p.iv}에 따른 ${p.dv.split(/[(=]/)[0].trim()}의 변화를 알아보았다. ${p.groups.join('·')}의 ${p.groups.length}개 조건에서 각 ${p.trials}회 반복 측정하였다(${periodTxt(P,t)}). 그 결과 ${A.sent.slice(0,2).join(' ')||'[주요 결과]'} ${shortTxt(P.con.concl,120)||'[결론]'}`;P.meta.summary=s.slice(0,500);save();renderWork();toast('요약을 조립했어요. 내 말로 다듬어 주세요.')}
+function autoAbs(){const P=P_(),t=T_(),p=P.plan;P.meta.abstract=`This study investigated the effect of ${t.en.iv} on ${t.en.dv}. [Explain why this question matters in one sentence.] We compared ${p.groups.length} conditions, each repeated ${p.trials} times, and measured ${t.en.dv} (${p.unit}) at ${P.rows.length} measurement points. [Describe the main result with numbers, e.g., "Condition A showed the smallest change (… ${p.unit})."] [State whether the hypothesis was supported.] These results suggest that [practical meaning]. [Mention one limitation and future work.]`;save();renderWork();toast('Abstract 초안을 만들었어요. [대괄호]를 채우세요.')}
+function autoReg(){const P=P_(),t=T_(),A=analyze(P,t),p=P.plan;const s=`[배경] ${p.motive||t.why}\n[목적] ${p.q}\n[방법] 독립변인은 ${p.iv}, 종속변인은 ${p.dv}이며, ${p.groups.join('·')}의 ${p.groups.length}개 조건을 각 ${p.trials}회 반복 측정하였다. ${p.mine?'또한 '+shortTxt(p.mine,80)+' ':''}${A.method}\n[결과] ${A.sent.slice(0,3).join(' ')||'[결과]'} ${shortTxt(P.con.interp,120)}\n[결론] ${P.con.concl||'[결론]'} ${shortTxt(P.con.value,100)}`;P.meta.reg=s.trim();save();renderWork();toast('등록폼 초록을 조립했어요. 800자 내외로 다듬으세요.')}
+function copyTxt(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('복사했어요'),()=>{const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('복사했어요')})}
+function refTxt(r){return [r.au,r.title,r.src,r.yr].filter(x=>x&&x.trim()).map(x=>x.trim()).join(', ')}
+function docHTML(P,t){const p=P.plan,m=P.meta,c=P.con,A=analyze(P,t);let fig=0,tab=0;const V=(v,lab)=>v&&String(v).trim()?nl2br(v):todo(lab);const names=m.name.split(',').map(s=>s.trim()).filter(Boolean),namesEn=m.nameEn.split(',').map(s=>s.trim()).filter(Boolean);
+ const kwEn=m.kwEn.split(',').map(s=>s.trim()).filter(Boolean).sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase()));const refs=P.refs.filter(r=>r.title&&r.title.trim());
+ const steps=p.steps.split('\n').filter(s=>s.trim()),mats=p.mats.split('\n').filter(s=>s.trim()),cv=p.cv.split('\n').filter(s=>s.trim());
+ const photos=P.rows.filter(r=>r.photo).slice(0,4);const notes=P.rows.filter(r=>r.note&&r.note.trim());
+ let h=`<h1>${esc(p.title)}</h1><p class="au">${names.length?names.map((n,i)=>esc(n)+'¹'+(i===0?'*':'')).join(', '):todo('이름')}</p><p class="au">¹${m.school?esc(m.school):todo('학교')} ${esc(m.grade)}${m.teacher?` · 지도교사 ${esc(m.teacher)}`:''}</p><p class="en-t">${m.titleEn?esc(m.titleEn):todo('영문 제목')}</p><p class="au">${namesEn.length?namesEn.map((n,i)=>esc(n)+'¹'+(i===0?'*':'')).join(', '):todo('영문 이름')}</p><p class="au">¹${m.schoolEn?esc(m.schoolEn):todo('영문 학교명')}</p>
+ <div class="abs"><p><b>요 약</b> ${V(m.summary,'요약 500자')}</p><p><b>Abstract</b> ${V(m.abstract,'Abstract 200단어')}</p><p><b>Key Words:</b> ${kwEn.length?esc(kwEn.join(', ')):todo('영문 키워드')}${m.kw?` <span style="color:#555">(${esc(m.kw)})</span>`:''}</p></div>
+ <h2>1. 서론</h2><h3>1.1 연구 동기</h3><p>${V(p.motive,'연구 동기 — STEP 1에서 작성')}</p><h3>1.2 연구 목적 및 탐구 질문</h3><p>본 연구의 목적은 ${esc(p.iv)}에 따라 ${esc(p.dv.split(/[(=]/)[0].trim())}이(가) 어떻게 달라지는지 정량적으로 측정하고 그 원리를 설명하는 것이다. 탐구 질문은 다음과 같다: ${esc(p.q)}</p>${p.mine?`<p>특히 본 연구는 기본 설계에 더해 다음을 시도하였다: ${nl2br(p.mine)}</p>`:''}<h3>1.3 가설</h3><p>${V(p.hyp,'가설')}</p>
+ <h2>2. 이론적 배경</h2><p>${V(p.theory,'이론적 배경 — STEP 2에서 작성')}</p>${refs.length?`<h3>2.1 선행 연구</h3>${refs.map((r,i)=>`<p>${esc(r.au||'')}${r.yr?`(${esc(r.yr)})`:''}은(는) ${r.sum?esc(r.sum.trim()):'…'}[${i+1}]. ${r.diff?'본 연구는 '+esc(r.diff.trim()):''}</p>`).join('')}`:`<p>${todo('선행 연구 3편 이상 — STEP 2 정리표')}</p>`}${P.dupDiff?`<h3>2.2 기존 연구와의 차이</h3><p>${nl2br(P.dupDiff)}</p>`:''}
+ <h2>3. 연구 방법</h2><h3>3.1 변인 설정</h3><table><tr><th style="width:22%">독립변인</th><td style="text-align:left">${esc(p.iv)}</td></tr><tr><th>종속변인</th><td style="text-align:left">${esc(p.dv)} (단위: ${esc(p.unit)})</td></tr><tr><th>통제변인</th><td style="text-align:left">${cv.map(esc).join('<br>')}</td></tr></table><p class="cap">표 ${++tab}. 변인 설정</p>
+ <h3>3.2 실험 조건 및 측정</h3><p>실험 조건은 ${p.groups.map(g=>'"'+esc(g)+'"').join(', ')}의 ${p.groups.length}가지이며(첫 번째 조건이 기준), 각 조건을 ${p.trials}회 반복하였다. 측정은 ${esc(p.ptLabel)} ${P.rows.map(r=>esc(r.k)).join(', ')}${p.ptUnit?' '+esc(p.ptUnit):''}에서 하였다. 실험 기간은 ${esc(periodTxt(P,t))}이다.</p>
+ <h3>3.3 준비물</h3><p>${mats.map(esc).join(', ')}</p><h3>3.4 실험 과정</h3><ol>${steps.map(s=>`<li>${esc(s.replace(/^\d+[.)]\s*/,''))}</li>`).join('')}</ol><h3>3.5 분석 방법</h3><p>${esc(A.method)}</p>
+ <h2>4. 연구 결과</h2>`;
+ if(A.empty)h+=`<p>${todo('측정값 입력 후 자동 생성 — STEP 3')}</p>`;else{h+=`<h3>4.1 측정 결과</h3>`;A.svgs.forEach(s=>{h+=`<div class="fig">${s.svg}</div><p class="cap">그림 ${++fig}. ${esc(s.cap)}</p>`});A.tables.forEach(tb=>{h+=tableHTML(tb,'')+`<p class="cap">표 ${++tab}. ${esc(tb.cap)}</p>`});h+=`<p>${A.sent.map(esc).join(' ')}</p>`;if(A.special)h+=`<p>${A.special.replace(/<\/?b>/g,'')}</p>`;h+=`<h3>4.2 결과 해석</h3><p>${V(c.interp,'내 해석 — STEP 4')}</p>`}
+ if(notes.length||photos.length||c.issues){h+=`<h3>4.3 관찰 기록</h3>`;if(notes.length)h+=`<ul>${notes.map(r=>`<li>${esc(p.ptLabel)} ${esc(r.k)}${p.ptUnit?' '+esc(p.ptUnit):''}${r.date?' ('+esc(r.date.replace(/-/g,'.'))+')':''}: ${esc(r.note.trim())}</li>`).join('')}</ul>`;if(photos.length){h+=`<div style="text-align:center">${photos.map(r=>`<div class="ph"><img data-photo="1" src="${r.photo}"><div class="cap">그림 ${++fig}. ${esc(p.ptLabel)} ${esc(r.k)}${p.ptUnit?' '+esc(p.ptUnit):''} 관찰 사진</div></div>`).join('')}</div>`}if(c.issues)h+=`<p><b>실험 중 문제와 해결:</b> ${nl2br(c.issues)}</p>`}
+ h+=`<h2>5. 결론 및 논의</h2><h3>5.1 가설 검증</h3><p>${c.verdict?`가설은 <b>${esc(c.verdict)}</b>되었다. `:todo('채택/기각')} ${V(c.why,'근거')}</p><h3>5.2 결론</h3><p>${V(c.concl,'결론')}</p><h3>5.3 한계점 및 개선 방안</h3><p>${V(c.limit,'한계점')}</p><h3>5.4 후속 연구</h3><p>${V(c.next,'후속 연구')}</p><h3>5.5 연구의 의의</h3><p>${V(c.value,'연구의 의의')}</p>
+ <h2>참고문헌</h2>${refs.length?`<ol class="refs">${refs.map(r=>`<li>${esc(refTxt(r))}</li>`).join('')}</ol>`:`<p>${todo('참고문헌 — 본문 인용 순서대로')}</p>`}`;
+ if(!A.empty){const rt=rawTables(P,t);h+=`<h2>부록. 원자료</h2>${tableHTML(rt,'')}<p class="cap">표 ${++tab}. ${esc(rt.cap)} (단위: ${esc(p.unit)})</p>`}
+ return h}
+function printDoc(){drawDoc();const w=window.open('','_blank');if(!w){toast('팝업이 막혔어요. 팝업을 허용해 주세요.');return}const css=document.querySelector('style').textContent;w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(fname('논문'))}</title><link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet"><style>${css} body{background:#fff}</style></head><body><div id="doc">${$('#doc').innerHTML}</div><script>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>print(),400))<\/script></body></html>`);w.document.close()}
+function drawDoc(){const d=$('#doc');if(d)d.innerHTML=docHTML(P_(),T_())}
+function svgToPng(sv){return new Promise(res=>{const vb=sv.viewBox.baseVal,w=vb.width,h=vb.height;const s=new XMLSerializer().serializeToString(sv).replace(/width="100%"/,`width="${w}" height="${h}"`);const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/png'))};img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
+const b64u=s=>btoa(unescape(encodeURIComponent(s)));
+async function exportWord(){drawDoc();const doc=$('#doc').cloneNode(true);doc.querySelectorAll('.todo').forEach(e=>e.style.background='#fff3c4');const parts=[];let i=0;for(const sv of [...doc.querySelectorAll('svg')]){const png=await svgToPng(sv);i++;const name=`fig${i}.png`;if(png){parts.push([name,png]);const im=document.createElement('img');im.src='file:///C:/ksef/'+name;im.width=560;sv.replaceWith(im)}else sv.remove()}doc.querySelectorAll('img[data-photo]').forEach((im,j)=>{const name=`photo${j+1}.jpg`;parts.push([name,im.src]);im.src='file:///C:/ksef/'+name;im.width=260});
+ const css=`body{font-family:'바탕',Batang,serif;font-size:10.5pt;line-height:160%}h1{font-family:'바탕',Batang,serif;font-size:14pt;text-align:center}h2{font-family:'돋움',Dotum,sans-serif;font-size:12pt}h3{font-family:'돋움',Dotum,sans-serif;font-size:10.5pt}.au{font-family:'돋움',Dotum,sans-serif;font-size:10pt;text-align:center;margin:0}.en-t{font-size:12pt;font-weight:bold;text-align:center}.abs{font-size:9pt;border-top:1px solid #000;border-bottom:1px solid #000}table{border-collapse:collapse;width:100%;font-size:9pt}th,td{border:1px solid #444;padding:3pt;text-align:center}.cap{font-family:'돋움',Dotum,sans-serif;font-size:9pt;text-align:center}.fig{text-align:center}.ph{text-align:center}p{text-align:justify}@page WordSection1{size:595.3pt 841.9pt;margin:56.7pt 51pt 56.7pt 51pt}div.WordSection1{page:WordSection1}`;
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(P_().plan.title)}</title><style>${css}</style></head><body><div class="WordSection1">${doc.innerHTML}</div></body></html>`;
+ const B='----=_NextPart_KSEF_REPORT';let m=`MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="${B}"; type="text/html"\r\n\r\n--${B}\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\nContent-Location: file:///C:/ksef/report.htm\r\n\r\n${b64u(html).replace(/.{76}/g,'$&\r\n')}\r\n`;parts.forEach(([n,d])=>{const mt=d.slice(5,d.indexOf(';')),b=d.slice(d.indexOf(',')+1);m+=`--${B}\r\nContent-Type: ${mt}\r\nContent-Transfer-Encoding: base64\r\nContent-Location: file:///C:/ksef/${n}\r\n\r\n${b.replace(/.{76}/g,'$&\r\n')}\r\n`});m+=`--${B}--\r\n`;
+ dl(new Blob([m],{type:'application/msword'}),fname('논문')+'.doc');toast('Word 파일을 내려받았어요. 공식 양식에 옮겨 붙이세요.')}
+function fname(kind){const P=P_();const n=(P.meta.name.split(',')[0]||'대표학생명').trim();return `${P.meta.code}_${n}_${kind}`}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- STEP 7 발표·제출 ---------- */
+function s7(t,P){const A=analyze(P,t),p=P.plan,c=P.con;const SL=[['1','제목 · 이름 · 학교 · 분과코드','0:15',`${p.title} / ${P.meta.code}`],['2','연구 동기','0:40',shortTxt(p.motive||t.why,90)],['3','탐구 질문 · 가설','0:30',shortTxt(p.hyp,90)],['4','이론적 배경','0:40','핵심 원리 그림 1장 + 선행연구와의 차이'],['5','연구 방법 ① 변인표','0:45',`독립: ${shortTxt(p.iv,30)} / 종속: ${shortTxt(p.dv,30)}`],['6','연구 방법 ② 실험 장치 사진·과정','0:45',`조건 ${p.groups.length}개 × ${p.trials}회, ${t.days}`],['7','결과 ① 핵심 그래프','0:50',A.sent[0]||'그림 1'],['8','결과 ② 표·통계','0:40',A.sent[1]||'표 1'],['9','결론 · 한계','0:45',shortTxt(c.concl,80)||'결론 1문장 + 한계 1개'],['10','의의 · 후속 연구 · 감사','0:30',shortTxt(c.value,80)||'생활·사회 적용']];
+ const QA=['통제변인은 실제로 어떻게 일정하게 유지했나요?','반복 횟수가 충분하다고 생각하나요? 결과가 우연이 아니라는 근거는?','가장 큰 오차의 원인은 무엇이었고, 다시 한다면 어떻게 바꾸겠어요?','기존 연구(선행연구·수상작)와 무엇이 다른가요?','이 결과를 실생활이나 사회에 어떻게 쓸 수 있나요?','직접 한 부분과 도움을 받은 부분을 구분해 설명해 주세요.',...({exp:['왜 지수 함수 모델을 썼나요? R²는 무엇을 뜻하나요?'],final:['p값이 무엇을 의미하나요? 0.05 기준은 왜 쓰나요?'],count:['카이제곱 검정은 무엇을 확인하는 방법인가요?'],corr:['상관관계와 인과관계는 어떻게 다른가요?'],trend:['기울기와 R²는 각각 무엇을 뜻하나요?'],cat:['조건마다 순위가 바뀐 이유는 무엇인가요?']}[t.ana]),`(내 주제) ${t.deeper}을(를) 해 봤나요?`];
+ const F=[['f1',`연구논문 PDF — ${fname('논문')}.pdf (10쪽 이내)`],['f2',`발표자료 PDF — ${fname('발표자료')}.pdf (16:9, 글자 24pt 이상 권장)`],['f3','등록폼 초록 800자 (STEP 6에서 복사)'],['f4',`개인정보 동의서 — ${P.meta.code}_학생명_동의서 (학생 1인당 1장)`],['f5',`등록비 330,000원 입금 (입금자명 ${P.meta.code}${(P.meta.name.split(',')[0]||'대표학생명').trim()}) + 납입 증빙`],['f6','실험 사진·원자료 노트 정리 (본선 질의응답용)']];
+ return `<h3 style="margin-top:0">STEP 7 · 발표 준비 & 제출 체크</h3>
+ <h4 style="margin:6px 0">🎤 발표 7분 — 슬라이드 10장 구성 (내 연구 내용 자동 반영)</h4><div class="tw"><table><thead><tr><th>장</th><th>내용</th><th>시간</th><th>내 연구에서 넣을 것</th></tr></thead><tbody>${SL.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="mono">${r[2]}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>
+ <p style="font-size:14px;color:var(--mute)">그래프는 STEP 4의 그림을 우클릭 → 이미지로 저장해서 쓰거나, 보고서 Word 파일에서 복사하세요. 발표 타이머·자가진단은 <a href="https://yalli2.github.io/ksef/" target="_blank" rel="noopener">KSEF 준비 사이트</a>에 있어요.</p>
+ <h4 style="margin:18px 0 4px">❓ 예상 질문 — 답을 소리 내어 연습하세요</h4><ol style="margin-top:4px">${QA.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+ <h4 style="margin:18px 0 4px">📦 12월 22일 접수 체크리스트 <small style="font-weight:400;color:var(--mute)">(파일명 규칙: 분과코드_학생명_종류)</small></h4>${F.map(f=>`<label class="chk ${P.chk[f[0]]?'done':''}"><input type="checkbox" data-chk="${f[0]}" ${P.chk[f[0]]?'checked':''}><span>${esc(f[1])}</span></label>`).join('')}
+ <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ${P.chk.s7?'teal':''}" onclick="P_().chk.s7=!P_().chk.s7;save();renderWork();renderCur()">${P.chk.s7?'✓ 제출 준비 완료!':'제출 준비 완료 표시'}</button></div>`}
+/* =========================== 이벤트 =========================== */
+function compress(file,max=720){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res({url:c.toDataURL('image/jpeg',0.72),canvas:c})};img.src=r.result};r.readAsDataURL(file)})}
+function updCnt(el){const path=el.dataset.b,mx=+el.dataset.max;const cn=document.querySelector(`[data-cnt="${path}"]`);if(!cn)return;if(mx<0){const w=(el.value.trim().match(/\S+/g)||[]).length;cn.textContent=`${w} / ${-mx} 단어`;cn.classList.toggle('over',w>-mx)}else{const n=el.value.length;cn.textContent=`${n} / ${mx}자`;cn.classList.toggle('over',n>mx*(mx===800?1.1:1))}}
+document.addEventListener('input',e=>{const el=e.target;if(!S.cur||!el.closest('#work'))return;const P=P_();
+ if(el.dataset.b){if(el.type==='radio'&&!el.checked)return;setP(P,el.dataset.b,el.value);save();if(el.dataset.max)updCnt(el);if(P.step===6){clearTimeout(drawDoc.t);drawDoc.t=setTimeout(drawDoc,500)}if(el.dataset.b==='plan.title'){renderCur()}return}
+ if(el.dataset.c){const[ri,gi,ti]=el.dataset.c.split(',').map(Number);P.rows[ri].v[gi][ti]=el.value.trim();el.style.background=el.value.trim()&&num(el.value)===null?'#fde6e9':'';save();return}
+ if(el.id==='v0'||el.id==='v1'){const a=num($('#v0').value),b=num($('#v1').value);$('#vr').textContent=a&&b!=null?fmt(b/a*100,1):'–'}});
+document.addEventListener('change',e=>{const el=e.target;if(!S.cur||!el.closest('#work'))return;const P=P_(),t=T_();
+ if(el.dataset.b&&(el.dataset.re||el.type==='radio'||el.tagName==='SELECT')){setP(P,el.dataset.b,el.value);save();if(el.dataset.re||P.step===5)renderWork();return}
+ if(el.dataset.rk!=null){const r=P.rows[+el.dataset.rk],k=el.value.trim();if(!k){el.value=r.k;return}r.k=k;if(!isCat(t))r.x=num(k);save();return}
+ if(el.dataset.mat!=null){P.matsDone[el.dataset.mat]=el.checked;el.closest('.chk').classList.toggle('done',el.checked);save();return}
+ if(el.dataset.chk){P.chk[el.dataset.chk]=el.checked;el.closest('.chk').classList.toggle('done',el.checked);save();renderCur();return}
+ if(el.dataset.photo!=null){const f=el.files[0];if(!f)return;compress(f).then(({url})=>{P.rows[+el.dataset.photo].photo=url;save();renderWork()});return}
+ if(el.dataset.struct){const s=el.dataset.struct;
+  if(s==='groups'){const g=el.value.split('\n').map(x=>x.trim()).filter(Boolean);if(g.length<1){toast('조건은 1개 이상 필요해요');renderWork();return}const old=P.plan.groups;P.rows.forEach(r=>{r.v=g.map(name=>{const i=old.indexOf(name);return i>=0?r.v[i]:[]})});P.plan.groups=g}
+  if(s==='trials')P.plan.trials=+el.value;
+  if(s==='pts'){const keys=(isCat(t)?el.value.split('\n'):el.value.split(/[,\n]/)).map(x=>x.trim()).filter(Boolean);const uniq=[...new Set(keys)];if(!isCat(t)&&uniq.some(k=>num(k)===null)){toast('숫자만 입력해 주세요 (쉼표로 구분)');renderWork();return}P.rows=uniq.map(k=>P.rows.find(r=>r.k===k)||mkRow({k,x:isCat(t)?null:num(k)},P.plan.groups.length,P.plan.trials));if(!isCat(t))P.rows.sort((a,b)=>num(a.k)-num(b.k))}
+  fitData(P);save();renderWork();toast('기록 표 구조를 바꿨어요')}});
+document.addEventListener('focusout',e=>{const el=e.target;if(el.closest&&el.closest('#work')&&el.dataset&&el.dataset.b==='plan.mats'){renderWork()}});
+function backup(){const P=P_();dl(new Blob([JSON.stringify({site:SITE.key,id:S.cur,data:P})],{type:'application/json'}),`KSEF_${S.cur}_백업_${new Date().toISOString().slice(0,10)}.json`);toast('백업 파일을 저장했어요')}
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.id||!byId[o.id]||!o.data)throw 0;if(S.p[o.id]&&!confirm('이 주제의 현재 기록을 백업 파일 내용으로 바꿀까요?'))return;S.p[o.id]=o.data;S.cur=o.id;save();renderAll();toast('복원했어요')}catch(e){toast('이 사이트의 백업 파일이 아니에요')}};r.readAsText(f)}
+function renderAll(){renderTop();renderCur();renderTopics();renderWork();$$('#work textarea[data-max]').forEach(updCnt)}
+/* init */
+[...new Set(TOPICS.map(t=>t.code))].forEach(c=>$('#fCat').insertAdjacentHTML('beforeend',`<option value="${c}">${c} ${CATN[c]} (${TOPICS.filter(t=>t.code===c).length})</option>`));
+['fCat','fDiff','fQ'].forEach(i=>$('#'+i).addEventListener('input',renderTopics));
+$('#navWork').addEventListener('click',e=>{if(!S.cur){e.preventDefault();toast('먼저 주제를 골라 주세요');$('#topics').scrollIntoView()}});
+const _rw=renderWork;renderWork=function(){_rw();$$('#work textarea[data-max]').forEach(updCnt)};
+renderAll();
+</script>
+</body>
+</html>
