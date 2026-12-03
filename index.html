@@ -929,7 +929,16 @@ const TOPICS = [
  safety:'공개된 공식 자료만 사용하기.',
  distinct:'공개된 수학 분야 수상작과 겹치는 주제는 확인되지 않았다.',
  kw:['생일 문제 확률 실험','birthday paradox real data','생일 역설 검증'],
- deeper:'1월·2월 출생이 많은지(상대연령 효과) 월별 분포도 함께 분석하면 새로운 발견이 될 수 있다.'},
+ deeper:'1월·2월 출생이 많은지(상대연령 효과) 월별 분포도 함께 분석하면 새로운 발견이 될 수 있다.',
+ ex:{title:'생일 문제 실측 — 프로 스포츠 선수 명단으로 본 생일 일치 확률과 출생월 쏠림',
+  q:'23명이 모이면 생일이 같은 사람이 있을 확률이 50%가 넘는다는데, 실제 프로 선수 명단으로 확인해도 맞을까? 그리고 선수들의 생일이 1년에 고르게 퍼져 있지 않다면 그 확률은 어떻게 달라질까?',
+  motive:'우리 반 30명 중 생일이 같은 친구가 2쌍이나 있어서 놀랐다. 수학 시간에 배운 생일 문제에 따르면 30명이면 약 70% 확률로 생일이 겹친다는데, 정말 그런지 실제 자료로 확인하고 싶었다. 또 운동부 친구들은 생일이 빠른 경우가 많아 보였는데, 프로 선수들도 특정 달에 몰려 태어났다면 생일이 겹칠 확률이 더 높아질지도 궁금해졌다.',
+  mine:'① 야구(KBO)·축구(K리그)·농구(KBL) 세 리그 선수 명단을 모두 사용하고, 리그별 출생월 분포도 따로 정리한다.\n② 선수 출생월을 1~4분기로 나눠 통계청 월별 출생아 수 비율과 비교해, 이른 달에 태어난 선수가 많은지(상대연령 효과) 확인한다.\n③ 출생월이 몰려 있다면 실측 생일 일치 비율이 이론 확률보다 높게 나오는지 연결해서 해석한다.',
+  hyp:'실측 비율은 이론 확률과 ±10%p 안에서 비슷할 것이다. 다만 프로 선수는 1~3월생이 많아 생일이 몰려 있기 때문에, 실측 비율이 이론 확률보다 약간 높게 나올 것이다.',
+  iv:'모은 사람 수(n)',dv:'생일이 같은 쌍이 있는 그룹의 비율',unit:'%',
+  cv:['리그 공식 홈페이지의 선수 명단만 사용','생일은 월·일만 사용 (태어난 연도는 무시)','같은 선수는 한 번만 넣기 (중복 제거)','그룹은 난수 앱으로 무작위로 뽑기','n마다 20그룹씩 확인','2월 29일생은 명단에서 빼고 따로 적어 두기'],
+  mats:['KBO·K리그·KBL 공식 홈페이지 선수 명단(생년월일)','엑셀 또는 기록지','난수 앱(무작위 뽑기)','통계청 KOSIS 월별 출생아 수 자료','계산기'],
+  steps:['KBO·K리그·KBL 공식 홈페이지의 선수 조회에서 국내 선수의 이름·리그·생년월일을 엑셀에 옮겨 적는다 (모두 합쳐 200명 이상).','중복 선수를 지우고, 선수마다 1번부터 번호를 붙인다.','생년월일에서 월·일만 남긴 "생일" 칸과 "출생월" 칸을 만든다.','난수 앱으로 n명(10, 15, 20, 23, 30, 40, 50명)의 번호를 뽑는다.','뽑은 n명의 생일을 정렬해 같은 생일이 있는지 확인하고, 있으면 ○ 없으면 ×로 적는다.','n마다 20그룹을 뽑아 ○인 그룹의 비율(%)을 "실측 비율"에 적는다.','공식 1 - (365×364×…×(365-n+1))/365ⁿ 으로 이론 확률을 계산해 "이론 확률"에 적는다.','[나만의 변형] 리그별로 출생월을 1~4분기로 나눠 비율(%)을 구하고, 통계청 월별 출생아 수 비율과 비교한다.','출생월이 몰려 있는지와 실측 비율이 이론보다 높은지를 함께 그래프로 정리해 가설을 확인한다.']}},
 
 {id:'M40',code:'N3',title:'컵 종류와 무게에 따른 컵 던지기 착지 확률',
  en:{title:'Landing Probabilities of Tossed Cups by Cup Type and Weight',iv:'cup type',dv:'landing position counts'},
@@ -1198,13 +1207,14 @@ function startTopic(id){if(!S.p[id])S.p[id]=newProject(byId[id]);S.cur=id;save()
 function renderWork(){const W=$('#work');if(!S.cur||!S.p[S.cur]){W.classList.remove('on');return}W.classList.add('on');const t=T_(),P=P_();fitData(P);const dn=stepDone(P),pr=progress(P);
  $('#workIn').innerHTML=`<div class="sec-h"><div class="num">03 · MY RESEARCH</div></div><div class="whead"><h2><span class="code" style="background:${CATC[t.code[0]]};font-size:13px;vertical-align:middle">${t.code}</span> ${esc(P.plan.title)}</h2><div class="row"><button class="btn ghost sm" onclick="location.hash='';$('#topics').scrollIntoView()">주제 바꾸기</button><button class="btn ghost sm" onclick="backup()">💾 백업</button><label class="btn ghost sm" style="cursor:pointer">📂 복원<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label></div></div><div class="row" style="margin-bottom:12px"><div style="flex:1"><div class="bar"><i style="width:${pr}%"></i></div></div><b class="mono" style="font-size:13px">${pr}%</b></div><div class="steps">${STEPN.map((n,i)=>`<button class="${P.step===i+1?'on':''} ${dn[i]?'done':''}" onclick="goStep(${i+1})"><b>STEP ${i+1}</b>${n}</button>`).join('')}</div><div class="card" id="panel">${[s1,s2,s3,s4,s5,s6,s7][P.step-1](t,P)}</div><div class="row" style="margin-top:12px">${P.step>1?`<button class="btn ghost" onclick="goStep(${P.step-1})">← 이전 단계</button>`:''}<span class="spacer"></span>${P.step<7?`<button class="btn" onclick="goStep(${P.step+1})">다음 단계: ${STEPN[P.step]} →</button>`:''}</div>`;
  if(P.step===6)setTimeout(drawDoc,0)}
+function fillEx(){const t=T_(),P=P_(),e=t.ex;if(!e)return;const p=P.plan;if((p.motive||p.mine)&&!confirm('지금 적어 둔 계획 내용을 예시 답안으로 바꿀까요? (기록 표에 적은 값은 그대로 남아요)'))return;['title','q','motive','mine','hyp','iv','dv','unit'].forEach(k=>{if(e[k]!=null)p[k]=e[k]});if(e.cv)p.cv=e.cv.join('\n');if(e.mats){p.mats=e.mats.join('\n');P.matsDone={}}if(e.steps)p.steps=e.steps.join('\n');save();renderWork();renderCur()}
 function goStep(n){P_().step=n;save();renderWork();renderCur();$('#work').scrollIntoView({behavior:'smooth'})}
 function getP(o,p){return p.split('.').reduce((a,k)=>a?.[k],o)}
 function setP(o,p,v){const k=p.split('.');let a=o;for(let i=0;i<k.length-1;i++)a=a[k[i]];a[k.at(-1)]=v}
 const I=(path,ph='',type='text')=>`<input type="${type}" data-b="${path}" value="${esc(getP(P_(),path))}" placeholder="${esc(ph)}">`;
 const TA=(path,ph='',h=80,max=0)=>`<textarea data-b="${path}" style="min-height:${h}px" placeholder="${esc(ph)}" ${max?`data-max="${max}"`:''}>${esc(getP(P_(),path))}</textarea>${max?`<div class="cnt" data-cnt="${path}"></div>`:''}`;
 /* ---------- STEP 1 계획 ---------- */
-function s1(t,P){const p=P.plan,pts=P.rows.map(r=>r.k).join(isCat(t)?'\n':', ');return `<h3 style="margin-top:0">STEP 1 · 연구 계획 세우기</h3><p style="color:var(--mute);margin-top:0">기본값이 채워져 있어요. <b>내 상황에 맞게 고치고, 내 말로 다시 쓰세요.</b> 바꾼 내용은 자동 저장돼요.</p>
+function s1(t,P){const p=P.plan,pts=P.rows.map(r=>r.k).join(isCat(t)?'\n':', ');return `<h3 style="margin-top:0">STEP 1 · 연구 계획 세우기</h3><p style="color:var(--mute);margin-top:0">기본값이 채워져 있어요. <b>내 상황에 맞게 고치고, 내 말로 다시 쓰세요.</b> 바꾼 내용은 자동 저장돼요.</p>${t.ex?`<div class="note blue" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px">📝 <b>예시 답안</b>이 준비된 주제예요. 눌러서 모든 칸을 채운 뒤, <b>내가 실제로 겪은 일과 내 말투로</b> 고쳐 쓰세요.</span><button class="btn sm" onclick="fillEx()">예시 답안 채우기</button></div>`:''}
  <label class="f">연구 제목</label>${I('plan.title')}
  <label class="f">탐구 질문</label>${TA('plan.q','',60)}
  <label class="f">연구 동기 <small>— 내가 실제로 겪은 일·궁금했던 순간을 2~4문장으로 (보고서 서론에 들어가요)</small></label>${TA('plan.motive','예) '+t.why,90)}
